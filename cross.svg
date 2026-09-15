@@ -1,0 +1,16 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<!-- Created using Krita: https://krita.org -->
+<svg xmlns="http://www.w3.org/2000/svg" 
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:krita="http://krita.org/namespaces/svg/krita"
+    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+    width="240pt"
+    height="240pt"
+    viewBox="0 0 240 240">
+<defs/>
+<g id="group0" transform="matrix(0.707106781186547 -0.707106781186547 0.707106781186547 0.707106781186547 43.7840518910709 119.812173004248)" fill="none">
+  <circle id="shape0" r="54" cx="54" cy="54" fill="#ffffff" fill-rule="evenodd" stroke="#000000" stroke-opacity="0" stroke-width="0" stroke-linecap="square" stroke-linejoin="bevel"/>
+  <path id="shape0" transform="translate(-65.2867694649369, -65.8703700743107)" fill="#92278f" fill-rule="evenodd" stroke="#92278f" stroke-width="6.94" stroke-linecap="square" stroke-linejoin="bevel" d="M138.995 91.5504L119.274 111.346L99.5789 91.576L90.9668 100.221L110.662 119.99L91.2056 139.52L99.8177 148.165L119.274 128.635L138.756 148.19L147.368 139.546L127.886 119.99L147.607 100.195L138.995 91.5504"/>
+ </g>
+</svg>

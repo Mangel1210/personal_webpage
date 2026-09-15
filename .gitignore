@@ -1,0 +1,20 @@
+# Archivos de diseño y proyectos de Krita
+design/
+Krita/
+*.kra
+*.kra~
+
+# Archivos temporales y respaldos de editores (Vim, Linux, etc.)
+*~
+*.swp
+*.tmp
+
+# Archivos de SO o carpetas ocultas del sistema
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Imágenes de prueba sueltas en raíz (opcional, ajusta si mantienes alguna)
+imgprueba*.png
+back[0-9]*.png
