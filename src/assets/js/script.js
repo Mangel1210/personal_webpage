@@ -15,6 +15,28 @@ const altura3 = projContainer.offsetHeight;
 const ancho = window.innerWidth;
 let menu_state = true;
 
+document.addEventListener("DOMContentLoaded", () => {
+    const hambButton = document.getElementById("hide_button");
+    const navMenu = document.getElementById("menu");
+    const navLinks = document.querySelectorAll("#menu a");
+
+    // Alternar apertura y cierre del menú
+    if (hambButton && navMenu) {
+        hambButton.addEventListener("click", () => {
+            navMenu.classList.toggle("menu-active");
+        });
+    }
+
+    // Cerrar el menú automáticamente al hacer clic en cualquier enlace
+    navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            if (navMenu.classList.contains("menu-active")) {
+                navMenu.classList.remove("menu-active");
+            }
+        });
+    });
+});
+
 button.addEventListener("click", () => {
     if(nav.classList.contains("menu-hidde")){
         nav.classList.remove("menu-hidde")

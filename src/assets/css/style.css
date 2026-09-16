@@ -72,45 +72,50 @@ a:hover {
     display: none;
 }
 
-@media(max-width: 728px) {
+@media (max-width: 728px) {
     header {
-        height: 175px;
-        display: flex;
-        flex-direction: column;
-        padding: 25px 0;
-        transition: height 0.20s ease;
         position: fixed;
         width: 100%;
-    }
-
-    nav {
-        display: flex;
-        width: 60%;
-        align-items: center;
-        text-align: center;
-        opacity: 0;
-        transition: opacity 0.25s ease;
-    }
-
-    .menu-hidde {
-        display: flex;
-        opacity: 1;
-    }
-
-    .ch-height {
-        height: 225px;
-        color: red;
+        height: auto;
+        padding: 15px 25px;
+        flex-wrap: wrap; /* Permite que el nav baje al hacer clic */
     }
 
     .hamb_menu {
         display: flex;
-        height: 60px;
-        transition: transform linear .25s;
+        height: 40px;
+        cursor: pointer;
+        transition: transform 0.25s ease;
     }
 
     .hamb_menu:hover {
-        transform: scale(1.07);
-        cursor: pointer;
+        transform: scale(1.05);
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column; /* Despliegue vertical */
+        width: 100%;
+        gap: 20px;
+        padding: 0;
+
+        /* Efecto de cascada */
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+    }
+
+    /* Estado visible cuando JavaScript activa la clase */
+    nav.menu-active {
+        max-height: 300px; /* Altura máxima suficiente para revelar los 3 enlaces */
+        opacity: 1;
+        padding: 20px 0 10px 0;
+    }
+
+    nav a {
+        font-size: 20px;
+        text-align: center;
     }
 }
 
