@@ -16,5 +16,3 @@ Thumbs.db
 .idea/
 
 # Imágenes de prueba sueltas en raíz (opcional, ajusta si mantienes alguna)
-imgprueba*.png
-back[0-9]*.png
