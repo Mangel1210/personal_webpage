@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caso de Estudio: Mercado Inmobiliario Madrid | Miguel López</title>
+    <link rel="stylesheet" href="../../src/assets/css/normalize.css">
+    <link rel="stylesheet" href="../../src/assets/css/case_study.css">
+</head>
+<body>
+
+    <!-- Encabezado unificado -->
+    <header class="cs-header">
+        <div class="cs-nav-container">
+            <a href="../../index.html" class="cs-logo">
+                <img src="../../src/assets/img/LogoDef.png" alt="Miguel López Logo">
+            </a>
+            <nav class="cs-nav">
+                <a href="../../index.html#about">Sobre mí</a>
+                <a href="../../index.html#projects">Proyectos</a>
+                <a href="../../index.html#contact">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cs-main">
+        <a href="../../index.html#projects" class="cs-back-link">&larr; Volver a Proyectos</a>
+
+        <!-- Titular y Subtítulo -->
+        <div class="cs-title-block">
+            <span class="cs-category">Business Analytics & Data Science</span>
+            <h1>Análisis del Mercado Inmobiliario de Alquiler Vacacional en Madrid</h1>
+            <p class="cs-subtitle">
+                Evaluación de datos de Airbnb para identificar factores de precio, zonas de alto rendimiento y saturación de mercado.
+            </p>
+        </div>
+
+        <!-- Ficha técnica rápida -->
+        <div class="cs-meta-card">
+            <div class="cs-meta-info">
+                <strong>Stack Tecnológico:</strong> Python (Pandas, Folium, Plotly), HTML/CSS, Git
+            </div>
+            <div class="cs-meta-btns">
+                <a href="https://github.com/tu-usuario/tu-repo" target="_blank" class="cs-btn cs-btn-github">
+                    <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                    Código en GitHub
+                </a>
+                <a href="03_analisis.pdf" target="_blank" class="cs-btn cs-btn-pdf">
+                    📄 Reporte PDF
+                </a>
+            </div>
+        </div>
+
+        <!-- Key Insights -->
+        <section class="cs-insights-box">
+            <h2>💡 Hallazgos Clave (Executive Summary)</h2>
+            <ul>
+                <li><strong>Zonas de alta rentabilidad:</strong> El distrito Centro concentra el 45% de la oferta, pero los distritos perimetrales presentan mayor margen de ocupación anual.</li>
+                <li><strong>Factor de precio primario:</strong> El número de habitaciones y la tarifa de limpieza explican el 62% de la varianza en el precio final por noche.</li>
+                <li><strong>Oportunidad de Negocio:</strong> Se identificó una brecha de oferta en apartamentos medianos (2-3 habitaciones) adaptados a estancias corporativas de corta duración.</li>
+            </ul>
+        </section>
+
+        <!-- Secciones -->
+        <section class="cs-section">
+            <h2>1. El Problema de Negocio</h2>
+            <p>
+                El mercado de alquileres temporales en Madrid ha experimentado un crecimiento acelerado. Los inversores inmobiliarios enfrentan incertidumbre al fijar precios y seleccionar ubicaciones estratégicas para maximizar la tasa de ocupación e ingreso por habitación disponible (RevPAR).
+            </p>
+        </section>
+
+        <section class="cs-section">
+            <h2>2. Análisis Explorado y Resultados Visuales</h2>
+            <p>
+                Se procesó un conjunto de datos con más de 18,000 registros de publicaciones activas. Mediante técnicas de análisis espacial e ingeniería de características, se generaron mapeos de densidad de precios:
+            </p>
+
+            <figure class="cs-figure">
+                <img src="mapa.png" alt="Mapa de densidad de precios en Madrid">
+                <figcaption>Figura 1: Distribución espacial de precios nocturnos por distrito en Madrid.</figcaption>
+            </figure>
+        </section>
+
+        <section class="cs-section">
+            <h2>3. Metodología Técnica</h2>
+            <ol>
+                <li><strong>Limpieza de datos:</strong> Tratamiento de valores nulos e imputación de precios mediante mediana por zona geográfica.</li>
+                <li><strong>Análisis Estadístico:</strong> Evaluación de correlación no lineal y segmentación de propiedades mediante clustering.</li>
+                <li><strong>Visualización:</strong> Exportación de mapas interactivos HTML utilizando la librería Folium.</li>
+            </ol>
+        </section>
+
+        <!-- CTA final -->
+        <section class="cs-cta-box">
+            <h3>¿Te interesa revisar el desarrollo técnico completo?</h3>
+            <p>Puedes examinar los informes interactivos adicionales o ponerte en contacto directamente.</p>
+            <div class="cs-cta-btns">
+                <a href="informe_final.html" target="_blank" class="cs-btn cs-btn-pdf">Ver Informe Interactivo (HTML)</a>
+                <a href="../../index.html#contact" class="cs-btn cs-btn-github">Contacto Directo</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="cs-footer">
+        <p>&copy; 2026 Miguel Ángel López Bernal. Desarrollado para portafolio profesional.</p>
+    </footer>
+
+</body>
+</html>

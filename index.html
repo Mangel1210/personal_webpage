@@ -31,10 +31,22 @@
     </header>
 
     <section id="hola" class="welcome">
-        <h1>Miguel López</h1>
-        <div class="welcome-subtext">
-            <p><span class="data">Data Scientist</span></p>
-        </div>
+    <h1>Miguel López</h1>
+
+    <div class="welcome-subtext">
+        <p><span class="data">Data Scientist & Business Analyst</span></p>
+    </div>
+
+    <!-- Breve propuesta de valor -->
+    <p class="hero-tagline">
+        Turning complex data into actionable business insights through Machine Learning and advanced analytics.
+    </p>
+
+    <!-- Botones de Acción Directa -->
+    <div class="welcome-cta">
+        <a href="#projects" class="btn-primary-hero">View Projects</a>
+        <a href="#contact" class="btn-secondary-hero">Contact Me</a>
+    </div>
     </section>
 
     <div class="super-container">
@@ -51,155 +63,209 @@
                     </p>
                     <p>Proven ability to implement complex architectures (Transformers) and optimize numerical processes in Linux environments.</p>
 
-                    <a target="_blank" href="src/assets/docs/cv.pdf"><button class="boton-cv">Ver CV</button></a>
+                    <a target="_blank" href="src/assets/docs/cv.pdf"><button class="boton-cv">Download CV</button></a>
                 </article>
             </div>
         </section>
+
 
         <section id="projects" class="projects">
-            <h2 class="alt-title">Data Science & Business Analytics</h2>
-            <hr>
-            <div class="projects-container">
-                <article class="project-container grd-2-back">
-                    <div class="img-container">
-                        <a target="_blank" href="proyectos/mercado_inmobiliario_01/informe_final.html">
-                            <img class="project-image img-a" src="proyectos/mercado_inmobiliario_01/mapa.png" alt="Mapa Mercado Inmobiliario">
-                        </a>
-                    </div>
-                    <div class="title-tech-stack">
-                        <a target="_blank" class="project_a" href="proyectos/mercado_inmobiliario_01/informe_final.html">
-                            <h3>Real Estate Market Analysis for Vacation Rentals (Madrid)</h3>
-                        </a>
-                        <p class="project-description">
-                            Exploratory data analysis and spatial visualization of Airbnb listings in Madrid to identify pricing trends, high-yield zones, and market saturation. <a href="proyectos/mercado_inmobiliario_01/03_analisis.pdf" target="_blank" style="color:orange;">Notebook</a>
-                        </p>
-                    </div>
-                </article>
+    <h2 class="alt-title">Data Science & Business Analytics</h2>
+    <hr>
+
+    <!-- Contenedor del proyecto destacado (Ocupa la fila completa) -->
+    <div class="projects-container featured-container">
+        <article class="project-container grd-2-back featured-card">
+            <div class="img-container">
+                <a target="_blank" href="proyectos/mercado_inmobiliario_01/informe_final.html">
+                    <img class="project-image img-a" src="proyectos/mercado_inmobiliario_01/mapa.png" alt="Mapa Mercado Inmobiliario">
+                </a>
             </div>
+            <div class="title-tech-stack">
+                <a target="_blank" class="project_a" href="proyectos/mercado_inmobiliario_01/caso_estudio_mi01.html">
+                    <h3>Real Estate Market Analysis for Vacation Rentals (Madrid)</h3>
+                </a>
+                <p class="project-description">
+                    Exploratory data analysis and spatial visualization of Airbnb listings in Madrid to identify pricing trends, high-yield zones, and market saturation.
+                </p>
 
-            <h2 class="grd-2">Others</h2>
-            <hr>
-
-            <div class="projects-container">
-                
-                <article class="project-container">
-                    <div class="img-container">
-                        <a target="_blank" href="proyectos/proyectos_maestria/luciernagas/MiguelLopez.pdf">
-                            <img class="project-image img-a" src="proyectos/proyectos_maestria/luciernagas/luciernagas.jpg" alt="algoritmo luciernagas">
-                        </a>
-                    </div>
-                    <div class="title-tech-stack">
-                        <a target="_blank" class="project_a" href="proyectos/proyectos_maestria/luciernagas/MiguelLopez.pdf">
-                            <h3>Algoritmo de las luciernagas paralelizado</h3>
-                        </a>
-                        <p class="project-description">
-                            Algoritmo de las luciernagas para optimización de funciones matemáticas, optimizado en Open MP. Echo en C.
-                        </p>
-                        <a target="_blank" href="https://github.com/Mangel1210/algoritmo_luciernagas" aria-label="Ver código en GitHub" style="display: inline-block; margin-top: 10px; color: inherit;">
-                            <svg height="24" width="24" viewBox="0 0 16 16" fill="currentColor">
-                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-                            </svg>
-                        </a>
-                    </div>
-                </article>
-                
-                <article class="project-container">
-                    <img class="project-image" src="proyectos/proyectos_maestria/evaluador.jpg" alt="Evaluador notacion">
-                    <div class="title-tech-stack">
-                        <h3>Evaluador y convertidor de notaciones</h3>
-                        <p class="project-description">
-                            Programa para convertir y evaluar notaciones prefijas y posfijas. Echo en C++.
-                        </p>
-                        <a target="_blank" href="https://github.com/Mangel1210/infix_to_prefix_and_postifx" aria-label="Ver código en GitHub" style="display: inline-block; margin-top: 10px; color: inherit;">
-                            <svg height="24" width="24" viewBox="0 0 16 16" fill="currentColor">
-                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-                            </svg>
-                        </a>
-                    </div>
-                </article>
-                
-                <article class="project-container">
-                    <div class="img-container">
-                        <a target="_blank" href="https://flourishing-chebakia-bc7129.netlify.app/">
-                            <img class="project-image img-a" src="src/assets/img/pro2.png" alt="PokeAPI Preview">
-                        </a>
-                    </div>
-                    <div class="title-tech-stack">
-                        <a target="_blank" class="project_a" href="https://flourishing-chebakia-bc7129.netlify.app/"><h3>PokeAPI</h3></a>
-                        <p class="project-description">
-                            Aplicación web para mostrar los pokémons. Diseñada para buscar por número o nombre. Creada usando HTML, CSS y JavaScript.
-                        </p>
-                        <a target="_blank" href="https://github.com/Mangel1210/Pokedex" aria-label="Ver código en GitHub" style="display: inline-block; margin-top: 10px; color: inherit;">
-                            <svg height="24" width="24" viewBox="0 0 16 16" fill="currentColor">
-                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-                            </svg>
-                        </a>
-                        <ul class="tech-stack">
-                            <li class="tech html"><i class="fa-brands fa-html5"></i></li>
-                            <li class="tech css"><i class="fa-brands fa-css3-alt"></i></li>
-                            <li class="tech js"><i class="fa-brands fa-js"></i></li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="project-container">
-                    <img class="project-image" src="src/assets/img/imgprueba1.png" alt="Python Doc Preview">
-                    <div class="title-tech-stack">
-                        <h3>Python Doc</h3>
-                        <p class="project-description">
-                            Proyecto enfocado a una página técnica de documentación de Python. Creada usando HTML y CSS.
-                        </p>
-                        <ul class="tech-stack">
-                            <li class="tech html"><i class="fa-brands fa-html5"></i></li>
-                            <li class="tech css"><i class="fa-brands fa-css3-alt"></i></li>
-                        </ul>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <section id="contact" class="contact">
-            <h2>Contact</h2>
-            <div class="contact-container">
-                <div class="rs-logo-container">
-                    <div class="rs-container">
-                        <h3 class="title-msj title-rs">
-                            <span>Redes Sociales</span>
-                            <img class="cross-svg" src="src/assets/img/icons/cross.svg" alt="Cross">
-                        </h3>
-                        <ul class="socialw">
-                            <li class="redes1"><a href="https://www.hackerrank.com/profile/miguel3497" target="_blank">Hacker Rank <i class="fa-brands fa-hackerrank"></i></a></li>
-                            <li class="redes2"><a href="https://www.linkedin.com/in/miguellopez3497/" target="_blank">LinkedIn <i class="fa fa-linkedin-square lin"></i></a></li>
-                            <li class="redes3"><a href="https://github.com/Mangel1210" target="_blank"><span>GitHub</span> <i class="fa fa-github-square git"></i></a></li>
-                        </ul>
-                    </div>
-                    <img class="logo-contact" src="src/assets/img/LogoEscaladopng.png" alt="Logo Contacto">
+                <!-- Acciones/Enlaces destacados -->
+                <div class="project-actions">
+                    <a href="proyectos/mercado_inmobiliario_01/caso_estudio_mi01.html" class="btn-case">
+                        Case Study
+                    </a>
+                    <a href="proyectos/mercado_inmobiliario_01/03_analisis.pdf" target="_blank" class="btn-notebook">
+                        Notebook (PDF)
+                    </a>
                 </div>
-
-                <form action="https://formspree.io/f/mrpbzaee" method="POST">
-                    <div class="form-container">
-                        <fieldset>
-                            <legend class="title-msj">
-                                <span>Nuevo correo</span>
-                                <img class="cross-svg" src="src/assets/img/icons/cross.svg" alt="Cross">
-                            </legend>
-                            <label for="name">Nombre:<input placeholder="Tu nombre" id="name" name="name" type="text" required></label>
-                            <label for="email">Email:<input placeholder="Tu correo" id="email" name="email" type="email" required></label>
-                            <label for="message">Mensaje:<textarea id="message" name="message" rows="10" required placeholder="Escribe tu mensaje"></textarea></label>
-                        </fieldset>
-                        <button class="boton-cv" id="boton-send" type="submit">Enviar</button>
-                    </div>
-                </form>
             </div>
-        </section>
+        </article>
     </div>
 
-    <footer>
-        <div class="foot-container">
-            <p>Creado por Miguel López | 2026.</p>
+    <h2 class="grd-2">Others</h2>
+    <hr>
+
+    <!-- Contenedor en cuadrícula de 2 columnas para los demás proyectos -->
+    <div class="projects-container">
+
+        <!-- Proyecto 1: Algoritmo de las Luciérnagas -->
+        <article class="project-container">
+            <div class="img-container">
+                <a target="_blank" href="proyectos/proyectos_maestria/luciernagas/MiguelLopez.pdf">
+                    <img class="project-image img-a" src="proyectos/proyectos_maestria/luciernagas/luciernagas.jpg" alt="Algoritmo Luciernagas">
+                </a>
+            </div>
+            <div class="title-tech-stack">
+                <a target="_blank" class="project_a" href="proyectos/proyectos_maestria/luciernagas/MiguelLopez.pdf">
+                    <h3>Algoritmo de las luciernagas paralelizado</h3>
+                </a>
+                <p class="project-description">
+                    Algoritmo de las luciernagas para optimización de funciones matemáticas, optimizado en OpenMP. Hecho en C.
+                </p>
+                <a target="_blank" href="https://github.com/Mangel1210/algoritmo_luciernagas" aria-label="Ver código en GitHub" class="github-icon">
+                    <svg height="24" width="24" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                    </svg>
+                </a>
+            </div>
+        </article>
+
+        <!-- Proyecto 2: Evaluador y Convertidor (Imagen dentro de img-container) -->
+        <article class="project-container">
+            <div class="img-container">
+                <img class="project-image" src="proyectos/proyectos_maestria/evaluador.jpg" alt="Evaluador notacion">
+            </div>
+            <div class="title-tech-stack">
+                <h3>Evaluador y convertidor de notaciones</h3>
+                <p class="project-description">
+                    Programa para convertir y evaluar notaciones prefijas y posfijas. Hecho en C++.
+                </p>
+                <a target="_blank" href="https://github.com/Mangel1210/infix_to_prefix_and_postifx" aria-label="Ver código en GitHub" class="github-icon">
+                    <svg height="24" width="24" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                    </svg>
+                </a>
+            </div>
+        </article>
+
+        <!-- Proyecto 3: PokeAPI -->
+        <article class="project-container">
+            <div class="img-container">
+                <a target="_blank" href="https://flourishing-chebakia-bc7129.netlify.app/">
+                    <img class="project-image img-a" src="src/assets/img/pro2.png" alt="PokeAPI Preview">
+                </a>
+            </div>
+            <div class="title-tech-stack">
+                <a target="_blank" class="project_a" href="https://flourishing-chebakia-bc7129.netlify.app/"><h3>PokeAPI</h3></a>
+                <p class="project-description">
+                    Aplicación web para mostrar los pokémons. Diseñada para buscar por número o nombre. Creada usando HTML, CSS y JavaScript.
+                </p>
+                <a target="_blank" href="https://github.com/Mangel1210/Pokedex" aria-label="Ver código en GitHub" class="github-icon">
+                    <svg height="24" width="24" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                    </svg>
+                </a>
+                <ul class="tech-stack">
+                    <li class="tech html"><i class="fa-brands fa-html5"></i></li>
+                    <li class="tech css"><i class="fa-brands fa-css3-alt"></i></li>
+                    <li class="tech js"><i class="fa-brands fa-js"></i></li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Proyecto 4: Python Doc (Imagen dentro de img-container) -->
+        <article class="project-container">
+            <div class="img-container">
+                <img class="project-image" src="src/assets/img/imgprueba1.png" alt="Python Doc Preview">
+            </div>
+            <div class="title-tech-stack">
+                <h3>Python Doc</h3>
+                <p class="project-description">
+                    Proyecto enfocado a una página técnica de documentación de Python. Creada usando HTML y CSS.
+                </p>
+                <ul class="tech-stack">
+                    <li class="tech html"><i class="fa-brands fa-html5"></i></li>
+                    <li class="tech css"><i class="fa-brands fa-css3-alt"></i></li>
+                </ul>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact</h2>
+    <hr>
+
+    <div class="contact-container">
+        <!-- Columna Izquierda: Redes Sociales y Logo -->
+        <div class="rs-logo-container">
+            <div class="rs-container">
+                <h3 class="title-msj title-rs">
+                    <span>Social & Connect</span>
+                    <img class="cross-svg" src="src/assets/img/icons/cross.svg" alt="Cross">
+                </h3>
+
+                <ul class="socialw">
+                    <li class="redes1">
+                        <a href="https://www.hackerrank.com/profile/miguel3497" target="_blank">
+                            HackerRank <i class="fa-brands fa-hackerrank"></i>
+                        </a>
+                    </li>
+                    <li class="redes2">
+                        <a href="https://www.linkedin.com/in/miguellopez3497/" target="_blank">
+                            LinkedIn <i class="fa fa-linkedin-square lin"></i>
+                        </a>
+                    </li>
+                    <li class="redes3">
+                        <a href="https://github.com/Mangel1210" target="_blank">
+                            <span>GitHub</span> <i class="fa fa-github-square git"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <img class="logo-contact" src="src/assets/img/LogoEscaladopng.png" alt="Logo Contacto">
         </div>
-    </footer>
+
+    
+        <!-- Columna Derecha: Formulario conectado a Formspree -->
+        <form action="https://formspree.io/f/mrpbzaee" method="POST">
+    <div class="form-container">
+        <!-- Encabezado fuera del fieldset (Ocupará el 100% sin márgenes) -->
+        <h3 class="title-msj">
+            <span>New Message</span>
+            <img class="cross-svg" src="src/assets/img/icons/cross.svg" alt="Cross">
+        </h3>
+
+        <fieldset>
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input placeholder="Your name" id="name" name="name" type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input placeholder="your.email@example.com" id="email" name="email" type="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Write your message here..."></textarea>
+            </div>
+        </fieldset>
+
+        <button class="boton-cv" id="boton-send" type="submit">Send Message</button>
+    </div>
+</form>
+    </div>
+</section>
+
+<footer>
+    <div class="foot-container">
+        <p>Created by Miguel López &copy; 2026</p>
+    </div>
+</footer>
 
     <!-- JS -->
     <script src="src/assets/js/script.js"></script>
