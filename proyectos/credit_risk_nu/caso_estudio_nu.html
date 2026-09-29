@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caso de Estudio: Risk Analytics & Credit Policy | Miguel López</title>
+    <link rel="stylesheet" href="../../src/assets/css/normalize.css">
+    <link rel="stylesheet" href="../../src/assets/css/case_study.css">
+</head>
+<body>
+
+    <!-- Encabezado unificado -->
+    <header class="cs-header">
+        <div class="cs-nav-container">
+            <a href="../../index.html" class="cs-logo">
+                <img src="../../src/assets/img/LogoDef1.png" alt="Miguel López Logo">
+            </a>
+            <nav class="cs-nav">
+                <a href="../../index.html#about">Sobre mí</a>
+                <a href="../../index.html#projects">Proyectos</a>
+                <a href="../../index.html#contact">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cs-main">
+        <style>
+            /* ============================================================
+               Estilos auxiliares Nu México — prefijo "cs-" (no modifica case_study.css)
+            ============================================================ */
+            .cs-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0 4px; }
+            .cs-kpi-grid.cs-kpi-grid-2 { grid-template-columns: repeat(2, 1fr); }
+            .cs-kpi-card { background: #16161a; border: 1px solid #262633; border-left: 4px solid #8A05BE; border-radius: 10px; padding: 16px 18px; }
+            .cs-kpi-card .cs-kpi-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #c77dff; margin-bottom: 8px; }
+            .cs-kpi-card .cs-kpi-value { font-size: 1.45rem; font-weight: 800; color: #ffffff; line-height: 1.2; }
+            .cs-kpi-card .cs-kpi-note { font-size: .8rem; color: #9090a0; margin-top: 6px; }
+            .cs-kpi-card.cs-kpi-success { background: rgba(0, 200, 83, 0.08); border-left-color: #00C853; }
+            .cs-kpi-card.cs-kpi-success .cs-kpi-value { color: #2ee672; }
+            .cs-kpi-badge { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: #00C853; color: #0f0f11; font-size: .7rem; font-weight: 800; letter-spacing: .02em; }
+            .cs-table-wrapper { overflow-x: auto; margin: 18px 0 8px; border: 1px solid #262633; border-radius: 10px; }
+            table.cs-fin-table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: .9rem; background: #16161a; }
+            table.cs-fin-table thead th { background: #8A05BE; color: #fff; font-weight: 700; text-align: left; padding: 11px 14px; }
+            table.cs-fin-table thead th.cs-num { text-align: right; }
+            table.cs-fin-table tbody td { padding: 11px 14px; border-bottom: 1px solid #262633; color: #e0e0e0; vertical-align: middle; }
+            table.cs-fin-table tbody td.cs-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+            table.cs-fin-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.03); }
+            table.cs-fin-table tbody tr.cs-row-highlight { background: rgba(0, 200, 83, 0.08); }
+            table.cs-fin-table tbody tr.cs-row-total td { background: rgba(138, 5, 190, 0.18); font-weight: 800; color: #e6cffa; border-top: 2px solid #8A05BE; border-bottom: none; }
+            .cs-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+            .cs-pill-good { background: rgba(0, 200, 83, 0.15); color: #2ee672; }
+            .cs-pill-warn { background: rgba(255, 159, 10, 0.15); color: #ffb020; }
+            .cs-pill-neutral { background: rgba(255, 255, 255, 0.08); color: #a8a8b8; }
+            .cs-note-callout { background: rgba(0, 200, 83, 0.08); border-left: 4px solid #00C853; border-radius: 8px; padding: 14px 18px; margin: 16px 0; font-size: .92rem; color: #cfcfcf; }
+            .cs-formula-box { background: #16161a; border: 1px dashed #8A05BE; border-radius: 10px; padding: 16px 20px; margin: 16px 0; text-align: center; }
+            .cs-formula-box .cs-formula { font-size: 1.15rem; color: #d9a6f5; font-weight: 700; letter-spacing: .02em; }
+            .cs-ab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 16px 0; }
+            .cs-ab-card { border-radius: 10px; padding: 16px 18px; border: 1px solid #262633; }
+            .cs-ab-card.cs-ab-control { background: #16161a; }
+            .cs-ab-card.cs-ab-treatment { background: rgba(138, 5, 190, 0.10); border-color: #8A05BE; }
+            .cs-ab-tag { display: inline-block; font-size: .7rem; font-weight: 800; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+            .cs-ab-card.cs-ab-control .cs-ab-tag { background: #262633; color: #cfcfcf; }
+            .cs-ab-card.cs-ab-treatment .cs-ab-tag { background: #8A05BE; color: #fff; }
+            @media (max-width: 760px) { .cs-kpi-grid, .cs-kpi-grid.cs-kpi-grid-2 { grid-template-columns: repeat(2, 1fr); } .cs-ab-grid { grid-template-columns: 1fr; } }
+            @media (max-width: 520px) { .cs-kpi-grid, .cs-kpi-grid.cs-kpi-grid-2 { grid-template-columns: 1fr; } }
+        </style>
+
+        <a href="../../index.html#projects" class="cs-back-link">&larr; Volver a Proyectos</a>
+
+        <!-- Titular y Subtítulo -->
+        <div class="cs-title-block">
+            <span class="cs-category">Business analytics & Risk analytics</span>
+            <h1>Inclusión financiera y diseño de política de crédito</h1>
+            <p class="cs-subtitle">
+                Cómo transformamos la incertidumbre de 44,000 solicitantes sin historial crediticio en un portafolio de $65.6M MXN con un costo de riesgo de solo 3.62% mediante modelado Look-Alike.
+            </p>
+        </div>
+
+        <!-- Ficha técnica rápida -->
+        <div class="cs-meta-card">
+            <div class="cs-meta-info">
+                <strong>Stack tecnológico:</strong> Python : Scikit-Learn, Pandas, NumPy, Seaborn
+            </div>
+            <div class="cs-meta-btns">
+                <a href="https://github.com/Mangel1210/credit_risk_nu_mexico" target="_blank" class="cs-btn cs-btn-github">
+                    Código en GitHub
+                </a>
+                <a href="03_resumen_ejecutivo.pdf" target="_blank" class="cs-btn cs-btn-pdf">
+                    📄 Reporte PDF
+                </a>
+            </div>
+        </div>
+
+        <!-- Key Insights + KPIs financieros -->
+        <section class="cs-insights-box">
+            <h2>💡 El resultado final en cifras</h2>
+
+            <div class="cs-kpi-grid">
+                <div class="cs-kpi-card">
+                    <div class="cs-kpi-label">Capital Total Colocado</div>
+                    <div class="cs-kpi-value">$65,627,250.00</div>
+                    <div class="cs-kpi-note">MXN · Business Case TO-BE</div>
+                </div>
+                <div class="cs-kpi-card">
+                    <div class="cs-kpi-label">Exposición al Incumplimiento (EAD)</div>
+                    <div class="cs-kpi-value">$45,939,075.00</div>
+                    <div class="cs-kpi-note">MXN · 70% del capital colocado</div>
+                </div>
+                <div class="cs-kpi-card cs-kpi-success">
+                    <div class="cs-kpi-label">Tasa Global de Pérdida</div>
+                    <div class="cs-kpi-value">3.62%</div>
+                    <span class="cs-kpi-badge">✔ Meta &lt; 4.0%</span>
+                </div>
+            </div>
+
+            <ul>
+                <li><strong>Inclusión financiera responsable (87.17% de aprobación):</strong> Otorgamos acceso a crédito no garantizado a 38,373 solicitantes sin historial; el 12.83% restante se capturó sin riesgo mediante depósitos de garantía.</li>
+                <li><strong>Control de exposición por diseño:</strong> El 65.47% de los clientes autorizados fue asignado a líneas de prueba o control, limitando la pérdida en caso de impago temprano.</li>
+                <li><strong>Rentabilidad blindada (3.62% sobre capital):</strong> Mantuvimos la pérdida esperada global en niveles óptimos, superando con holgura la meta directiva.</li>
+            </ul>
+        </section>
+
+        <!-- ACTO 1 -->
+        <section class="cs-section">
+            <h2>1. El Desafío y la Arquitectura de Solución</h2>
+            <p>
+                Para Neobancos como <strong>Nu México</strong>, el segmento "underbanked" representa el motor de crecimiento más codiciado del país. Sin embargo, asignar una línea inicial a alguien sin historial por mera intuición causaría una explosión en la Exposición al Incumplimiento (EAD). 
+            </p>
+            <p>
+                Diseñamos un pipeline analítico robusto (Figura 1) que nos permitiera extraer el ADN financiero de los clientes consolidados (Grupo A) y transferir ese conocimiento de riesgo a las nuevas solicitudes (Grupo B).
+            </p>
+
+            <figure class="cs-figure">
+                <img src="./im1.png" alt="Pipeline del Proyecto de Riesgo">
+                <figcaption>Figura 1: Arquitectura metodológica del proyecto, desde la extracción de características hasta la formulación del Business Case financiero.</figcaption>
+            </figure>
+        </section>
+
+        <!-- ACTO 2 -->
+        <section class="cs-section">
+            <h2>2. Análisis Exploratorio (EDA): Señales Antes del Historial</h2>
+            <p>
+                Durante el análisis exploratorio, buscamos correlaciones fuertes entre variables sociodemográficas y el riesgo de impago, con el fin de construir reglas que funcionen independientemente del score de buró. Uno de los hallazgos más claros fue la relación inversamente proporcional entre la edad y la tasa de morosidad.
+            </p>
+
+            <figure class="cs-figure">
+                <img src="./im3.png" alt="Tasa de morosidad por rango de edad">
+                <figcaption>Figura 2: La tasa de morosidad desciende drásticamente con la edad, pasando de un 11% en el segmento joven (18-30) a un sólido 5% en perfiles mayores de 60 años.</figcaption>
+            </figure>
+        </section>
+
+        <!-- ACTO 3 -->
+        <section class="cs-section">
+            <h2>3. Espacio Latente: Feature Engineering y PCA</h2>
+            <p>
+                Para evitar la multicolinealidad, aplicamos un Análisis de Componentes Principales (PCA). Esta técnica matemática agrupó nuestras variables iniciales en "Vectores de Factores" sintéticos, aislando características clave como el Nivel Socioeducativo, el Compromiso Crediticio, y la Madurez.
+            </p>
+
+            <figure class="cs-figure">
+                <img src="./pca.png" alt="Vectores del Análisis de Componentes Principales">
+                <figcaption>Figura 3: Representación de las fuerzas direccionales en el espacio de características. Estos vectores definen la estabilidad financiera del usuario.</figcaption>
+            </figure>
+
+            <p>
+                El resultado geométrico de estos vectores generó un espacio latente extraordinario: el Componente 0 mostró una distribución bimodal limpia que lograba separar nativamente la capacidad de pago y la propensión al riesgo.
+            </p>
+
+            <figure class="cs-figure">
+                <img src="./pair.png" alt="Matriz Pairplot de Componentes Principales">
+                <figcaption>Figura 4: Pairplot del espacio latente PCA. Se observa la bimodalidad del Componente 0 y la clara separación geométrica de los clientes según su tipología de riesgo.</figcaption>
+            </figure>
+        </section>
+
+        <!-- ACTO 4 -->
+        <section class="cs-section">
+            <h2>4. Perfilamiento K-Means: El ADN del "Cliente Estrella"</h2>
+            <p>
+                Al ejecutar el algoritmo <strong>K-Means</strong> sobre este espacio latente, la población se segmentó en perfiles de riesgo bien definidos. Identificamos el <strong>Cluster 0 como nuestro "Perfil Estrella"</strong>, el estándar de oro de la cartera de referencia.
+            </p>
+            <p>
+                ¿Qué hace diferente a este cliente? Más allá del simple volumen de ingresos, el Perfil Estrella destaca por una disciplina financiera forjada por la estabilidad, promediando hasta 5 años de antigüedad laboral ininterrumpida.
+            </p>
+
+            <figure class="cs-figure">
+                <img src="./im2.png" alt="Años de trabajo promedio por tipo de cliente">
+                <figcaption>Figura 5: Promedio de años de trabajo. El Perfil Estrella (Cluster 0) demuestra una marcada estabilidad laboral (5 años) frente al resto de la cartera.</figcaption>
+            </figure>
+        </section>
+
+        <!-- ACTO 5 -->
+        <section class="cs-section">
+            <h2>5. El Puente hacia el Grupo B: Modelo Look-Alike Vectorial</h2>
+            <p>
+                Para evaluar a los 44,019 solicitantes sin historial (Grupo B), utilizamos un enfoque Look-Alike. Calculamos la <strong>distancia euclidiana</strong> de cada nueva solicitud en el espacio latente respecto al centroide de nuestro Perfil Estrella (Cluster 3).
+            </p>
+
+            <div class="cs-formula-box">
+                <div class="cs-formula">d(<strong>x</strong>, 𝛍₀) = ‖ <strong>x</strong> − 𝛍₀ ‖₂</div>
+                <div class="cs-formula-desc">A menor distancia métrica respecto al centroide Estrella (𝛍₀), mayor es la similitud matemática del solicitante sin historial con nuestros mejores clientes probados.</div>
+            </div>
+        </section>
+
+        <!-- ACTO 6 -->
+        <section class="cs-section">
+            <h2>6. Business Case Financiero y Asignación Dinámica</h2>
+            <p>
+                Al combinar esta distancia vectorial con variables de liquidez directa (Ingreso Promedio y Ratio de Endeudamiento o DTI), generamos una política de asignación escalonada que protege a la compañía del riesgo temprano y premia los perfiles más sólidos.
+            </p>
+
+            <figure class="cs-figure">
+                <img src="./dash.png" alt="Dashboard de Estrategia de Inclusión y Asignación de Líneas">
+                <figcaption>Figura 6: Dashboard final de la Estrategia de Asignación. Demuestra la relación perfecta entre la Proximidad al Cluster 3, la optimización del DTI, los ingresos y la cuota de aprobación masiva (arriba a la izquierda).</figcaption>
+            </figure>
+
+            <div class="cs-table-wrapper">
+                <table class="cs-fin-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Oferta de Línea / Política</th>
+                            <th scope="col">Solicitudes</th>
+                            <th scope="col" class="cs-num">Línea Prom.</th>
+                            <th scope="col" class="cs-num">Capital Colocado</th>
+                            <th scope="col" class="cs-num">Loss Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Línea Preferente</strong> ($3,000 – $5,000)</td>
+                            <td>3,724 (8.46%)</td>
+                            <td class="cs-num">$4,000.00</td>
+                            <td class="cs-num">$14,896,000.00</td>
+                            <td class="cs-num"><span class="cs-pill cs-pill-good">3.01%</span></td>
+                        </tr>
+                        <tr class="cs-row-highlight">
+                            <td><strong>2. Línea Estándar</strong> ($2,000 – $3,000)</td>
+                            <td>9,526 (21.64%)</td>
+                            <td class="cs-num">$2,500.00</td>
+                            <td class="cs-num">$23,815,000.00</td>
+                            <td class="cs-num"><span class="cs-pill cs-pill-good">2.68%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Línea de Entrada</strong> ($1,000 – $1,500)</td>
+                            <td>16,148 (36.68%)</td>
+                            <td class="cs-num">$1,250.00</td>
+                            <td class="cs-num">$20,185,000.00</td>
+                            <td class="cs-num"><span class="cs-pill cs-pill-warn">4.79%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Línea Mínima Control</strong> ($500 – $1,000)</td>
+                            <td>8,975 (20.39%)</td>
+                            <td class="cs-num">$750.00</td>
+                            <td class="cs-num">$6,731,250.00</td>
+                            <td class="cs-num"><span class="cs-pill cs-pill-warn">4.79%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Depósito de Garantía</strong> (Rechazo Tradicional)</td>
+                            <td>5,646 (12.83%)</td>
+                            <td class="cs-num">$0.00</td>
+                            <td class="cs-num">$0.00</td>
+                            <td class="cs-num"><span class="cs-pill cs-pill-neutral">0.00%</span></td>
+                        </tr>
+                        <tr class="cs-row-total">
+                            <td>TOTAL CARTERA GRUPO B</td>
+                            <td>44,019</td>
+                            <td class="cs-num">—</td>
+                            <td class="cs-num">$65,627,250.00</td>
+                            <td class="cs-num"><span class="cs-pill cs-pill-good">3.62%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>Siguiente Paso: Piloto A/B Test</h3>
+            <p>Para la puesta en producción, se recomienda ejecutar un experimento A/B 50/50 durante 6 cosechas mensuales (maduración a 90 días) enfrentando esta política (Grupo Tratamiento) contra la política tradicional restrictiva (Grupo Control).</p>
+        </section>
+    </main>
+
+    <footer class="cs-footer">
+        <p>&copy; 2026 Miguel Ángel López Bernal. Desarrollado para portafolio profesional.</p>
+    </footer>
+
+</body>
+</html>
