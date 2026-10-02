@@ -77,3 +77,30 @@ a3.addEventListener("click", (e) => {
         window.scrollTo({ top:altura1+altura2+altura3, behavior:"smooth" });
     }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector("header");
+    const aboutSection = document.getElementById("about");
+
+    if (header && aboutSection) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                // Si la sección "about" entra o está sobre la vista, oculta la barra
+                if (entry.isIntersecting) {
+                    header.classList.add("header-hidden");
+                } else {
+                    // Si se hace scroll hacia arriba (antes de #about), vuelve a mostrarla
+                    if (window.scrollY < aboutSection.offsetTop) {
+                        header.classList.remove("header-hidden");
+                    }
+                }
+            });
+        }, {
+            // Se activa justo en cuanto el borde superior de #about toca el viewport
+            rootMargin: "0px 0px -100% 0px",
+            threshold: 0
+        });
+
+        observer.observe(aboutSection);
+    }
+});

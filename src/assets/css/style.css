@@ -132,6 +132,18 @@ nav a {
     color: white;
 }
 
+/* Transición suave para la propiedad opacity */
+header {
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* Clase que aplicará JavaScript para desvanecer y ocultar la barra */
+header.header-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; /* Evita interacciones mientras está oculta */
+}
+
 /* SUPER CONTAINER */
 .super-container {
     padding: 0px;
