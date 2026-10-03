@@ -3,9 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caso de Estudio: Risk Analytics & Credit Policy | Miguel López</title>
+    <title>Inclusión Financiera y Política de Crédito | Caso de Estudio - Miguel López</title>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="../../src/assets/css/normalize.css">
     <link rel="stylesheet" href="../../src/assets/css/case_study.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../src/assets/img/icons/logo_black_svg.ico">
+
+    <!-- Meta Descripción para Google -->
+    <meta name="description" content="Caso de estudio analítico sobre inclusión financiera y diseño de política de crédito para solicitantes sin historial. Modelo Look-Alike con PCA y K-Means en Python.">
+
+    <!-- Meta Palabras Clave -->
+    <meta name="keywords" content="Credit Risk, Risk Analytics, Credit Policy, Financial Inclusion, PCA, K-Means, Look-Alike Model, Expected Loss, Python, Data Science, Nu Mexico, Miguel López">
+
+    <!-- Open Graph para LinkedIn / Previsualización al compartir -->
+    <meta property="og:title" content="Inclusión Financiera y Diseño de Política de Crédito | Caso de Estudio">
+    <meta property="og:description" content="Cómo transformamos la incertidumbre de 44,000 solicitantes sin historial en un portafolio de $65.6M MXN con una tasa de pérdida de 3.62% usando PCA y K-Means.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://Mangel1210.github.io/projects/credit_risk_nu.html">
+    <meta property="og:image" content="https://Mangel1210.github.io/projects/credit_risk_nu/dash.png">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Risk Analytics & Credit Policy Case Study | Miguel López">
+    <meta name="twitter:description" content="Estrategia de asignación de líneas de crédito con Machine Learning no supervisado y optimización de pérdida esperada.">
+    <meta name="twitter:image" content="https://Mangel1210.github.io/projects/credit_risk_nu/dash.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://Mangel1210.github.io/projects/credit_risk_nu.html">
+
+    <!-- Datos Estructurados JSON-LD (Schema.org / TechArticle) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Inclusión financiera y diseño de política de crédito mediante modelado Look-Alike",
+      "description": "Caso de estudio de ciencia de datos y riesgo crediticio para evaluar a 44,000 solicitantes sin historial crediticio usando PCA y K-Means.",
+      "author": {
+        "@type": "Person",
+        "name": "Miguel Angel López Bernal",
+        "jobTitle": "Data Scientist & Quantitative Risk Analyst",
+        "url": "https://Mangel1210.github.io/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Miguel Angel López Bernal"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://Mangel1210.github.io/projects/credit_risk_nu.html"
+      },
+      "keywords": [
+        "Credit Risk Modeling",
+        "Unsupervised Learning",
+        "PCA",
+        "K-Means Clustering",
+        "Financial Inclusion",
+        "Expected Loss"
+      ],
+      "inLanguage": "es"
+    }
+    </script>
 </head>
 <body>
 
@@ -13,7 +73,7 @@
     <header class="cs-header">
         <div class="cs-nav-container">
             <a href="../../index.html" class="cs-logo">
-                <img src="../../src/assets/img/LogoDef1.png" alt="Miguel López Logo">
+                <img src="../../src/assets/img/LogoDef1.png" alt="Miguel López Logo" width="160" height="40">
             </a>
             <nav class="cs-nav">
                 <a href="../../index.html#about">Sobre mí</a>
@@ -26,7 +86,7 @@
     <main class="cs-main">
         <style>
             /* ============================================================
-               Estilos auxiliares Nu México — prefijo "cs-" (no modifica case_study.css)
+               Estilos auxiliares Nu México — prefijo "cs-"
             ============================================================ */
             .cs-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0 4px; }
             .cs-kpi-grid.cs-kpi-grid-2 { grid-template-columns: repeat(2, 1fr); }
@@ -81,10 +141,10 @@
                 <strong>Stack tecnológico:</strong> Python : Scikit-Learn, Pandas, NumPy, Seaborn
             </div>
             <div class="cs-meta-btns">
-                <a href="https://github.com/Mangel1210/credit_risk_nu_mexico" target="_blank" class="cs-btn cs-btn-github">
+                <a href="https://github.com/Mangel1210/credit_risk_nu_mexico" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-github">
                     Código en GitHub
                 </a>
-                <a href="03_resumen_ejecutivo.pdf" target="_blank" class="cs-btn cs-btn-pdf">
+                <a href="03_resumen_ejecutivo.pdf" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-pdf">
                     📄 Reporte PDF
                 </a>
             </div>
@@ -123,14 +183,14 @@
         <section class="cs-section">
             <h2>1. El Desafío y la Arquitectura de Solución</h2>
             <p>
-                Para Neobancos como <strong>Nu México</strong>, el segmento "underbanked" representa el motor de crecimiento más codiciado del país. Sin embargo, asignar una línea inicial a alguien sin historial por mera intuición causaría una explosión en la Exposición al Incumplimiento (EAD). 
+                Para Neobancos como <strong>Nu México</strong>, el segmento "underbanked" representa el motor de crecimiento más codiciado del país. Sin embargo, asignar una línea inicial a alguien sin historial por mera intuición causaría una explosión en la Exposición al Incumplimiento (EAD).
             </p>
             <p>
                 Diseñamos un pipeline analítico robusto (Figura 1) que nos permitiera extraer el ADN financiero de los clientes consolidados (Grupo A) y transferir ese conocimiento de riesgo a las nuevas solicitudes (Grupo B).
             </p>
 
             <figure class="cs-figure">
-                <img src="./im1.png" alt="Pipeline del Proyecto de Riesgo">
+                <img src="./im1.png" alt="Pipeline del Proyecto de Riesgo Crediticio" width="1200" height="600" loading="lazy">
                 <figcaption>Figura 1: Arquitectura metodológica del proyecto, desde la extracción de características hasta la formulación del Business Case financiero.</figcaption>
             </figure>
         </section>
@@ -143,7 +203,7 @@
             </p>
 
             <figure class="cs-figure">
-                <img src="./im3.png" alt="Tasa de morosidad por rango de edad">
+                <img src="./im3.png" alt="Tasa de morosidad por rango de edad" width="1000" height="500" loading="lazy">
                 <figcaption>Figura 2: La tasa de morosidad desciende drásticamente con la edad, pasando de un 11% en el segmento joven (18-30) a un sólido 5% en perfiles mayores de 60 años.</figcaption>
             </figure>
         </section>
@@ -156,7 +216,7 @@
             </p>
 
             <figure class="cs-figure">
-                <img src="./pca.png" alt="Vectores del Análisis de Componentes Principales">
+                <img src="./pca.png" alt="Vectores del Análisis de Componentes Principales" width="1000" height="500" loading="lazy">
                 <figcaption>Figura 3: Representación de las fuerzas direccionales en el espacio de características. Estos vectores definen la estabilidad financiera del usuario.</figcaption>
             </figure>
 
@@ -165,7 +225,7 @@
             </p>
 
             <figure class="cs-figure">
-                <img src="./pair.png" alt="Matriz Pairplot de Componentes Principales">
+                <img src="./pair.png" alt="Matriz Pairplot de Componentes Principales" width="1000" height="800" loading="lazy">
                 <figcaption>Figura 4: Pairplot del espacio latente PCA. Se observa la bimodalidad del Componente 0 y la clara separación geométrica de los clientes según su tipología de riesgo.</figcaption>
             </figure>
         </section>
@@ -181,7 +241,7 @@
             </p>
 
             <figure class="cs-figure">
-                <img src="./im2.png" alt="Años de trabajo promedio por tipo de cliente">
+                <img src="./im2.png" alt="Años de trabajo promedio por tipo de cliente" width="1000" height="500" loading="lazy">
                 <figcaption>Figura 5: Promedio de años de trabajo. El Perfil Estrella (Cluster 0) demuestra una marcada estabilidad laboral (5 años) frente al resto de la cartera.</figcaption>
             </figure>
         </section>
@@ -207,7 +267,7 @@
             </p>
 
             <figure class="cs-figure">
-                <img src="./dash.png" alt="Dashboard de Estrategia de Inclusión y Asignación de Líneas">
+                <img src="./dash.png" alt="Dashboard de Estrategia de Inclusión y Asignación de Líneas" width="1200" height="700" loading="lazy">
                 <figcaption>Figura 6: Dashboard final de la Estrategia de Asignación. Demuestra la relación perfecta entre la Proximidad al Cluster 3, la optimización del DTI, los ingresos y la cuota de aprobación masiva (arriba a la izquierda).</figcaption>
             </figure>
 
@@ -268,7 +328,7 @@
                     </tbody>
                 </table>
             </div>
-            
+
             <h3>Siguiente Paso: Piloto A/B Test</h3>
             <p>Para la puesta en producción, se recomienda ejecutar un experimento A/B 50/50 durante 6 cosechas mensuales (maduración a 90 días) enfrentando esta política (Grupo Tratamiento) contra la política tradicional restrictiva (Grupo Control).</p>
         </section>
