@@ -158,6 +158,7 @@ header {
 }
 
 /* Welcome section */
+/* Welcome section */
 .welcome {
     background: url("../img/back11.png") 30% no-repeat;
     background-size: cover;
@@ -201,36 +202,13 @@ h1 {
     font-size: 40px;
 }
 
-@media(max-width: 728px) {
-    .welcome {
-        height: 100vh;
-    }
-}
-
-@media(max-width: 420px) {
-    h1 {
-        font-size: 70px;
-    }
-
-    .welcome-subtext {
-        font-size: 32px;
-    }
-}
-
-/* Ajustes para el texto y botones en Welcome */
-.welcome {
-    /* Mantenemos tus propiedades actuales y ajustamos el flujo vertical */
-    row-gap: 2.5vh;
-}
-
 .welcome-subtext .data {
-    color: var(--color2); /* Tu azul/cian de marca */
+    color: var(--color2);
     font-weight: 700;
     font-size: 38px;
     line-height: 1.2;
 }
 
-/* Tagline explicativo */
 .hero-tagline {
     font-size: 1.1rem;
     color: #b0b0c0;
@@ -239,7 +217,6 @@ h1 {
     margin: 0;
 }
 
-/* Botones CTA */
 .welcome-cta {
     display: flex;
     gap: 16px;
@@ -280,10 +257,11 @@ h1 {
     color: var(--color2);
 }
 
-/* Adaptación para pantallas pequeñas */
+/* Media queries originales */
 @media(max-width: 728px) {
     .welcome {
-        padding-left: 36px; /* Centra el margen en móviles */
+        height: 100vh;
+        padding-left: 36px;
     }
 
     .welcome-subtext .data {
@@ -307,7 +285,11 @@ h1 {
 
 @media(max-width: 420px) {
     h1 {
-        font-size: 52px; /* Reducido ligeramente para evitar saltos bruscos en teléfonos muy estrechos */
+        font-size: 52px;
+    }
+
+    .welcome-subtext {
+        font-size: 32px;
     }
 }
 
