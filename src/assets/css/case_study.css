@@ -56,11 +56,19 @@ body {
 }
 
 .cs-back-link {
-    display: inline-block;
-    color: #1793e2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8; /* Gris sutil */
     text-decoration: none;
-    font-weight: 600;
-    margin-bottom: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: color 0.2s ease;
+}
+
+.cs-back-link:hover {
+    color: var(--color2); /* Azul/Cian brillante al hover */
 }
 
 .cs-category {
