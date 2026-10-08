@@ -448,10 +448,17 @@ h1 {
 /* Project section */
 h2 {
     text-align: center;
-    font-size: 40px;
-    background: linear-gradient(90deg, #ff44bb 0%, #6542d1 70%);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+
+    /* Gradiente moderno que brilla en dark mode */
+    background: linear-gradient(135deg, #ffffff 0%, var(--color2) 100%);
     -webkit-background-clip: text;
-    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    /* Separación y kerning */
+    letter-spacing: -0.02em;
 }
 
 .grd-2 {
@@ -491,7 +498,9 @@ hr {
 .project-container {
     display: flex;
     flex-direction: row;
-    background: linear-gradient(-135deg, #6542d1cc, black);
+    background: linear-gradient(-135deg, rgba(101, 66, 209, 0.25) 0%, #0d1117 70%);
+    border: 1px solid rgba(101, 66, 209, 0.4);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
     padding: 15px;
     width: 100%;
     border-radius: 8px;
@@ -500,7 +509,9 @@ hr {
 }
 
 .grd-2-back {
-    background: linear-gradient(-135deg, #1793e2cc 45%, black);
+    background: linear-gradient(-135deg, rgba(23, 147, 226, 0.25) 0%, #0d1117 70%);
+    border: 1px solid rgba(23, 147, 226, 0.4); /* Borde azul suave para dar estructura */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 /* Contenedor e imagen */
@@ -550,12 +561,23 @@ h3 {
     line-height: 1.25;
 }
 
+.project-container strong{
+    color: #a855f7;
+    font-weight: 600;
+}
+
+.project-container h3{
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
 .project-description {
     font-size: 0.95rem;
-    color: #e0e0e0;
-    line-height: 1.4;
-    margin: 0 0 15px 0;
-    height: auto; /* Sin restricciones para que no se salga del contenedor */
+    color: #c9d1d9;
+    line-height: 1.5;
+    /*margin: 0 0 15px 0;
+    /* height: auto; /* Sin restricciones para que no se salga del contenedor */
 }
 
 /* Tecnologías / Íconos */
@@ -653,6 +675,11 @@ h3 {
 /* Proyecto Destacado (1 Columna completa en la cuadrícula si aplica) */
 .project-container.featured-card {
     grid-column: 1 / -1;
+}
+
+.project-description strong{
+    color: var(--color2);
+    font-weight: 600;
 }
 
 /* Media Queries (Ajustes para Tablets y Teléfonos) */
