@@ -4,6 +4,10 @@ const header = document.querySelector("header");
 const a1 = document.getElementById("ref_1");
 const a2 = document.getElementById("ref_2");
 const a3 = document.getElementById("ref_3");
+
+const hero1 = document.getElementById("hero_1");
+const hero2 = document.getElementById("hero_2");
+
 const welContainer = document.getElementById("hola");
 const about_container = document.getElementById("about");
 const projContainer = document.getElementById("projects");
@@ -47,60 +51,49 @@ button.addEventListener("click", () => {
     }
 });
 
+// Función para hacer scroll exacto descontando la altura del header
+function scrollToSection(sectionId) {
+    const targetSection = document.getElementById(sectionId);
+    const header = document.querySelector("header");
+
+    if (!targetSection) return;
+
+    // Altura del header si existe, o 0 si está oculto/ausente
+    const headerOffset = header ? header.offsetHeight : 0;
+
+    // Posición absoluta de la sección respecto a todo el documento
+    const elementPosition = targetSection.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+    window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+    });
+}
+
+// Navegación del Header
 a1.addEventListener("click", (e) => {
     e.preventDefault();
-    
-    if(ancho <= 728){
-        window.scrollTo({ top:altura1 - 170, behavior: 'smooth' });
-        
-    } else {
-        window.scrollTo({ top:altura1, behavior:'smooth' });
-        
-    }
-    
+    scrollToSection("about"); // O tu ID correspondiente a inicio
 });
 
 a2.addEventListener("click", (e) => {
     e.preventDefault();
-    if(ancho <= 728){
-        window.scrollTo({ top: altura1+altura2 - 170, behavior:'smooth' });
-    } else {
-        window.scrollTo({ top:altura1+altura2, behavior:'smooth' });
-    }
+    scrollToSection("projects");
 });
 
 a3.addEventListener("click", (e) => {
     e.preventDefault();
-    if(ancho <= 728){
-        window.scrollTo({ top: altura1+altura2+altura3-200, behavior:"smooth" });
-    } else {
-        window.scrollTo({ top:altura1+altura2+altura3, behavior:"smooth" });
-    }
+    scrollToSection("contact");
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-    const header = document.querySelector("header");
-    const aboutSection = document.getElementById("about");
+// Botones Hero
+hero1.addEventListener("click", (e) => {
+    e.preventDefault();
+    scrollToSection("projects"); // Llega exactamente al inicio de #projects sin cortes
+});
 
-    if (header && aboutSection) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                // Si la sección "about" entra o está sobre la vista, oculta la barra
-                if (entry.isIntersecting) {
-                    header.classList.add("header-hidden");
-                } else {
-                    // Si se hace scroll hacia arriba (antes de #about), vuelve a mostrarla
-                    if (window.scrollY < aboutSection.offsetTop) {
-                        header.classList.remove("header-hidden");
-                    }
-                }
-            });
-        }, {
-            // Se activa justo en cuanto el borde superior de #about toca el viewport
-            rootMargin: "0px 0px -100% 0px",
-            threshold: 0
-        });
-
-        observer.observe(aboutSection);
-    }
+hero2.addEventListener("click", (e) => {
+    e.preventDefault();
+    scrollToSection("contact"); // O tu sección final
 });

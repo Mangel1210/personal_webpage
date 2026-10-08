@@ -38,15 +38,19 @@ h1, h2, h3, p {
 }
 
 header {
-    background-color: #000000;
-    height: 80px; /* Alto fijo estable en píxeles */
+    background-color: rgba(0, 0, 0, 0.75); /* Negro con transparencia */
+    -webkit-backdrop-filter: blur(12px); /* Soporte para Safari */
+    backdrop-filter: blur(12px); /* Desenfoca lo que pasa por debajo */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Delimitador sutil */
+
+    height: 80px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 36px;
-    
+
     /* Sticky Header */
-    position: -webkit-sticky; /* Soporte para Safari */
+    position: -webkit-sticky;
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -68,7 +72,8 @@ a:hover {
 }
 
 #logo {
-    height: 90px;
+    max-height: 55px;
+    width: auto;
 }
 
 #head-logo {
@@ -79,13 +84,18 @@ a:hover {
     display: none;
 }
 
+section{
+    scroll-margin-top: 80px;
+}
+
 @media (max-width: 728px) {
     header {
         position: fixed;
         width: 100%;
         height: auto;
         padding: 15px 25px;
-        flex-wrap: wrap; /* Permite que el nav baje al hacer clic */
+        flex-wrap: wrap;
+        box-sizing: border-box; /* Previene desbordamiento en fixed */
     }
 
     .hamb_menu {
@@ -101,7 +111,7 @@ a:hover {
 
     nav {
         display: flex;
-        flex-direction: column; /* Despliegue vertical */
+        flex-direction: column;
         width: 100%;
         gap: 20px;
         padding: 0;
@@ -124,6 +134,10 @@ a:hover {
         font-size: 20px;
         text-align: center;
     }
+
+    section {
+        scroll-margin-top: 95px;
+    }
 }
 
 nav a {
@@ -137,12 +151,6 @@ header {
     transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
-/* Clase que aplicará JavaScript para desvanecer y ocultar la barra */
-header.header-hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none; /* Evita interacciones mientras está oculta */
-}
 
 /* SUPER CONTAINER */
 .super-container {
