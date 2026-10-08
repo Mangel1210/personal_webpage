@@ -158,7 +158,6 @@ header {
 }
 
 /* Welcome section */
-/* Welcome section */
 .welcome {
     background: url("../img/back11.png") 30% no-repeat;
     background-size: cover;
@@ -260,7 +259,7 @@ h1 {
 /* Media queries originales */
 @media(max-width: 728px) {
     .welcome {
-        height: 100vh;
+        height: 100dvh;
         padding-left: 36px;
     }
 
