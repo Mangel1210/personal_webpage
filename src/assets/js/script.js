@@ -1,99 +1,58 @@
-const button = document.getElementById("hide_button");
-const nav = document.getElementById("menu");
-const header = document.querySelector("header");
-const a1 = document.getElementById("ref_1");
-const a2 = document.getElementById("ref_2");
-const a3 = document.getElementById("ref_3");
-
-const hero1 = document.getElementById("hero_1");
-const hero2 = document.getElementById("hero_2");
-
-const welContainer = document.getElementById("hola");
-const about_container = document.getElementById("about");
-const projContainer = document.getElementById("projects");
-const aNav = [...document.querySelectorAll("nav a")];
-const altura0 = header.offsetHeight; 
-const altura1 = welContainer.offsetHeight;
-const altura2 = about_container.offsetHeight;
-const altura3 = projContainer.offsetHeight;
-const ancho = window.innerWidth;
-let menu_state = true;
-
 document.addEventListener("DOMContentLoaded", () => {
     const hambButton = document.getElementById("hide_button");
     const navMenu = document.getElementById("menu");
-    const navLinks = document.querySelectorAll("#menu a");
+    const header = document.querySelector("header");
 
-    // Alternar apertura y cierre del menú
+    // 1. Toggle del menú hamburguesa
     if (hambButton && navMenu) {
         hambButton.addEventListener("click", () => {
             navMenu.classList.toggle("menu-active");
         });
     }
 
-    // Cerrar el menú automáticamente al hacer clic en cualquier enlace
-    navLinks.forEach(link => {
-        link.addEventListener("click", () => {
-            if (navMenu.classList.contains("menu-active")) {
-                navMenu.classList.remove("menu-active");
-            }
+    // 2. Función dinámica para scroll exacto
+    function scrollToSection(sectionId) {
+        const targetSection = document.getElementById(sectionId);
+        if (!targetSection) return;
+
+        const isMobile = window.innerWidth <= 728;
+
+        // 1. Si estamos en móvil, cerramos el menú
+        if (navMenu && navMenu.classList.contains("menu-active")) {
+            navMenu.classList.remove("menu-active");
+        }
+
+        // 2. Definimos la altura del header RETRAÍDO
+        // En móvil forzamos 70px (la altura de tu barra colapsada), en PC usamos offsetHeight real
+        const collapsedHeaderHeight = isMobile ? 70 : (header ? header.offsetHeight : 80);
+
+        // 3. Calculamos la posición exacta
+        const elementPosition = targetSection.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.scrollY - collapsedHeaderHeight;
+
+        // 4. Ejecutamos el scroll de inmediato
+        window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth"
         });
-    });
-});
-
-button.addEventListener("click", () => {
-    if(nav.classList.contains("menu-hidde")){
-        nav.classList.remove("menu-hidde")
-        header.classList.remove("ch-height");
-    } else {
-        nav.classList.add("menu-hidde");
-        header.classList.add("ch-height");
     }
-});
 
-// Función para hacer scroll exacto descontando la altura del header
-function scrollToSection(sectionId) {
-    const targetSection = document.getElementById(sectionId);
-    const header = document.querySelector("header");
+    // 3. Asignación de eventos limpia y segura
+    const eventMap = [
+        { id: "ref_1", target: "about" },
+        { id: "ref_2", target: "projects" },
+        { id: "ref_3", target: "contact" },
+        { id: "hero_1", target: "projects" },
+        { id: "hero_2", target: "contact" }
+    ];
 
-    if (!targetSection) return;
-
-    // Altura del header si existe, o 0 si está oculto/ausente
-    const headerOffset = header ? header.offsetHeight : 0;
-
-    // Posición absoluta de la sección respecto a todo el documento
-    const elementPosition = targetSection.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.scrollY - headerOffset;
-
-    window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
+    eventMap.forEach(({ id, target }) => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.addEventListener("click", (e) => {
+                e.preventDefault();
+                scrollToSection(target);
+            });
+        }
     });
-}
-
-// Navegación del Header
-a1.addEventListener("click", (e) => {
-    e.preventDefault();
-    scrollToSection("about"); // O tu ID correspondiente a inicio
-});
-
-a2.addEventListener("click", (e) => {
-    e.preventDefault();
-    scrollToSection("projects");
-});
-
-a3.addEventListener("click", (e) => {
-    e.preventDefault();
-    scrollToSection("contact");
-});
-
-// Botones Hero
-hero1.addEventListener("click", (e) => {
-    e.preventDefault();
-    scrollToSection("projects"); // Llega exactamente al inicio de #projects sin cortes
-});
-
-hero2.addEventListener("click", (e) => {
-    e.preventDefault();
-    scrollToSection("contact"); // O tu sección final
 });
