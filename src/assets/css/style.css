@@ -526,10 +526,10 @@ hr {
 .title-tech-stack {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 0 0 0 15px;
+    justify-content: flex-start;
     width: 60%;
-    height: auto; /* Eliminada la restricción rígida de 275px */
+    padding: 0 0 0 15px;
+    /*height: auto; /* Eliminada la restricción rígida de 275px */
     box-sizing: border-box;
 }
 
@@ -565,7 +565,7 @@ h3 {
 .tech-stack {
     list-style: none;
     padding: 0;
-    margin: auto 0 0 0; /* Empuja los íconos al fondo de la tarjeta */
+    margin-top: 10px; /* Dsitancia cte debajo de los botones */
     display: flex;
     gap: 8px;
     align-items: center;
@@ -609,7 +609,8 @@ h3 {
     display: flex;
     gap: 12px;
     align-items: center;
-    margin-top: 15px;
+    margin-top: auto;
+    padding-top:15px;
 }
 
 .btn-case {
