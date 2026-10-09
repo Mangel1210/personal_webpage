@@ -529,7 +529,7 @@ hr {
     justify-content: flex-start;
     width: 60%;
     padding: 0 0 0 15px;
-    /*height: auto; /* Eliminada la restricción rígida de 275px */
+    height: 100; /* Asegurar el uso de toda la altura vertical */
     box-sizing: border-box;
 }
 
@@ -644,7 +644,8 @@ h3 {
 }
 
 .github-icon {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     margin-top: 8px;
     color: #ffffff;
     transition: color 0.2s;
