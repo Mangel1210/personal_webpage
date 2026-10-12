@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infografía Dashboard · Ecommerce Cosmética · Oct 2019 – Feb 2020</title>
+<style>
+:root{
+  --bg:#070b17; --bg2:#0d1428; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+  --tx:#eef1fb; --mut:#98a2c3; --pink:#ff4d8d; --vio:#8b5cf6; --cya:#22d3ee; --amb:#fbbf24; --gre:#34d399; --red:#fb7185;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45;
+  background-image:radial-gradient(900px 500px at 8% -5%,rgba(255,77,141,.18),transparent 60%),radial-gradient(900px 600px at 95% 5%,rgba(139,92,246,.2),transparent 60%),radial-gradient(800px 500px at 50% 60%,rgba(34,211,238,.07),transparent 60%);
+  background-attachment:fixed}
+.wrap{max-width:1380px;margin:0 auto;padding:28px 24px 60px}
+/* HERO */
+.hero{position:relative;border-radius:28px;padding:40px 44px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,77,141,.22),rgba(139,92,246,.22) 55%,rgba(34,211,238,.14));}
+.hero:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ffd3e4;background:rgba(255,77,141,.18);border:1px solid rgba(255,77,141,.4);padding:6px 14px;border-radius:99px}
+.hero h1{font-size:clamp(30px,4.2vw,52px);line-height:1.05;margin:16px 0 12px;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--pink),var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:820px;color:#d6dcf5;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta b{font-weight:700;color:#fff}
+.chip{font-size:13px;color:#cfd6f3;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:22px 0}
+.kpi{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;overflow:hidden;backdrop-filter:blur(6px);transition:.25s}
+.kpi:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.25)}
+.kpi:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac,var(--pink))}
+.kpi .ic{font-size:22px}
+.kpi .v{font-size:31px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.kpi .v small{font-size:15px;color:var(--mut);font-weight:600;margin-left:3px}
+.kpi .l{font-size:12.5px;color:var(--mut);margin-top:2px}
+.kpi .d{font-size:12px;margin-top:8px;color:var(--ac,var(--pink));font-weight:600}
+/* SECTION */
+.sec{margin:46px 0 16px;display:flex;align-items:center;gap:14px}
+.sec .n{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--pink),var(--vio));box-shadow:0 8px 24px rgba(255,77,141,.35)}
+.sec h2{font-size:24px;letter-spacing:-.01em}
+.sec p{color:var(--mut);font-size:14px;margin-left:auto;max-width:520px;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;backdrop-filter:blur(6px);position:relative}
+.card h3{font-size:15px;font-weight:700;margin-bottom:2px}
+.card .sub{font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.insight{margin-top:12px;font-size:13.5px;color:#dfe4fa;background:rgba(255,255,255,.05);border-left:3px solid var(--pink);padding:10px 12px;border-radius:0 12px 12px 0}
+.insight b{color:#fff}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{font-family:inherit;fill:var(--mut);font-size:11px}
+svg .val{fill:#fff;font-weight:700}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.barh{transform-box:fill-box;transform-origin:left;animation:growh .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growh{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:dash 1.8s ease forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+.fadein{animation:fi 1.2s ease both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+/* Funnel */
+.funnel{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:6px}
+.fstep{height:58px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#fff;font-weight:700;transition:.3s}
+.fstep:hover{filter:brightness(1.15);transform:scale(1.015)}
+.fstep span{font-size:13px;font-weight:600;opacity:.92}
+.fstep em{font-style:normal;font-size:20px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bn{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:14px}
+.bn .v{font-size:28px;font-weight:800}
+.bn .l{font-size:12px;color:var(--mut)}
+/* heatmap */
+.hm{display:grid;grid-template-columns:110px repeat(3,1fr);gap:6px;margin-top:6px}
+.hm div{border-radius:10px;padding:14px 4px;text-align:center;font-weight:700;font-size:14px}
+.hm .h{background:none;color:var(--mut);font-size:11.5px;font-weight:600;padding:2px}
+.hm .r{background:none;color:#cfd6f3;text-align:left;font-size:12px;padding:14px 0}
+/* seg */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sc{border-radius:18px;padding:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));position:relative;overflow:hidden}
+.sc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
+.sc h4{font-size:14px;margin-bottom:4px}
+.sc .p{font-size:26px;font-weight:800;color:var(--ac)}
+.sc .t{font-size:12px;color:var(--mut)}
+.sc ul{margin:8px 0 0 16px;font-size:12.5px;color:#d6dcf5}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:4px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rs{border-radius:20px;padding:20px;border:1px solid var(--line);background:var(--card);position:relative}
+.rs .d{display:inline-block;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;color:#0b1020;background:var(--ac)}
+.rs h4{margin:10px 0 8px;font-size:17px}
+.rs li{font-size:13.5px;color:#d6dcf5;margin:6px 0 6px 18px}
+.lever{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.lv{border-radius:18px;padding:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.lv .k{font-size:12px;color:var(--mut)}
+.lv .v{font-size:28px;font-weight:800;color:var(--ac)}
+.lv p{font-size:12.5px;color:#cfd6f3;margin-top:4px}
+.tip{position:fixed;pointer-events:none;background:#0b1020ee;border:1px solid var(--line);color:#fff;font-size:12px;padding:7px 10px;border-radius:10px;z-index:99;opacity:0;transition:opacity .12s;max-width:260px;box-shadow:0 8px 30px #0008}
+footer{margin-top:44px;padding:22px 26px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--mut)}
+footer b{color:#dfe4fa}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.seg{grid-template-columns:repeat(2,1fr)}.road,.lever{grid-template-columns:1fr}.sec p{display:none}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.seg{grid-template-columns:1fr}.hero{padding:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.draw{stroke-dasharray:none;stroke-dashoffset:0}}
+@media print{body{background:#070b17;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.kpi,.sc,.rs,.lv{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <span class="tag">Infografía Dashboard · Customer Analytics &amp; CRO</span>
+  <h1>Ecommerce de cosmética: <span>crecer convirtiendo, reteniendo y monetizando mejor</span></h1>
+  <p>El negocio está plano, no por falta de tráfico, sino porque se escapa valor en cada paso: 87 % de los carritos no se compra, 79 % de los clientes no repite y el ticket no sube. Aquí está el mapa de dónde está el dinero y cómo activarlo.</p>
+  <div class="meta">
+    <span class="chip">📅 <b>1 oct 2019 – 29 feb 2020</b> (152 días)</span>
+    <span class="chip">🧾 <b>2,07 M</b> eventos</span>
+    <span class="chip">👥 <b>163.765</b> usuarios</span>
+    <span class="chip">🛒 <b>446.054</b> sesiones</span>
+    <span class="chip">💳 <b>11.040</b> compradores</span>
+    <span class="chip">💶 Importes en u. m.</span>
+  </div>
+</header>
+
+<!-- KPIs -->
+<section class="kpis" id="kpis"></section>
+
+<!-- 1 DIAGNOSTICO -->
+<div class="sec"><div class="n">1</div><h2>Diagnóstico: un negocio plano y estacional</h2><p>La facturación oscila sin tendencia; la conversión y el ticket no mejoran mes a mes.</p></div>
+<div class="grid">
+  <div class="card c7"><h3>Facturación mensual y conversión de sesión</h3><div class="sub">Barras: ingresos (u. m.) · Línea: % de sesiones con compra</div><div id="ch-mensual"></div>
+    <div class="insight">Feb. 2020 factura solo <b>+4,1 %</b> más que oct. 2019. Noviembre (Black Friday) marca el máximo <b>146,5 k</b> y diciembre cae un <b>30 %</b>: los clientes adelantaron compras.</div></div>
+  <div class="card c5"><h3>Compradores por mes: nuevos vs ya conocidos</h3><div class="sub">Compradores únicos; «ya conocidos» = compraron antes dentro de la ventana</div><div id="ch-nuevos"></div>
+    <div class="insight">Los compradores nuevos pasan de <b>2.640 → 1.854</b> (nov→feb) mientras los recurrentes crecen. <b>Ojo:</b> parte del efecto se debe a la ventana de observación.</div></div>
+</div>
+
+<!-- 2 JOURNEY -->
+<div class="sec"><div class="n">2</div><h2>Customer journey: dónde se pierde la venta</h2><p>Solo 1 de cada 29 sesiones termina en compra.</p></div>
+<div class="grid">
+  <div class="card c6"><h3>Embudo de sesiones</h3><div class="sub">Sesiones únicas (oct 2019 – feb 2020)</div>
+    <div class="funnel" id="funnel"></div>
+    <div class="insight">De cada <b>100 sesiones</b> con carrito, <b>87</b> se van sin comprar. Solo el <b>12,9 %</b> de las sesiones con carrito acaba en pedido.</div>
+    <div class="sub" style="margin:16px 0 6px">Conversión de sesión por mes</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+      <div class="bn" style="text-align:center;padding:10px"><div class="l">Oct</div><div style="font-weight:800;font-size:19px">3,27%</div></div>
+      <div class="bn" style="text-align:center;padding:10px;border-color:var(--gre)"><div class="l">Nov</div><div style="font-weight:800;font-size:19px;color:var(--gre)">3,96%</div></div>
+      <div class="bn" style="text-align:center;padding:10px"><div class="l">Dic</div><div style="font-weight:800;font-size:19px">3,44%</div></div>
+      <div class="bn" style="text-align:center;padding:10px"><div class="l">Ene</div><div style="font-weight:800;font-size:19px">3,40%</div></div>
+      <div class="bn" style="text-align:center;padding:10px"><div class="l">Feb</div><div style="font-weight:800;font-size:19px">3,29%</div></div>
+    </div></div>
+  <div class="card c6"><h3>Fuga en el carrito</h3><div class="sub">Qué pasa con lo que el usuario mete en el carrito</div>
+    <div class="big">
+      <div class="bn"><div class="v" style="color:var(--red)">87,1<small>%</small></div><div class="l">de sesiones con carrito no compran (84.581 sesiones)</div></div>
+      <div class="bn"><div class="v" style="color:var(--amb)">71,4<small>%</small></div><div class="l">de los productos añadidos se acaban sacando del carrito</div></div>
+      <div class="bn"><div class="v" style="color:var(--cya)">1,61<small> M u. m.</small></div><div class="l">valor neto aprox. de carritos abandonados (2,6× la facturación)</div></div>
+      <div class="bn"><div class="v" style="color:var(--gre)">17,9<small> k u. m.</small></div><div class="l">ingreso extra por cada <b>+0,1 pp</b> de conversión (≈ +2,9 %)</div></div>
+    </div>
+    <div class="sub" style="margin-top:14px">Eventos por cada 100 visualizaciones</div><div id="ch-evt"></div></div>
+</div>
+
+<!-- 3 CUANDO -->
+<div class="sec"><div class="n">3</div><h2>Cuándo compran: horas, días y campañas</h2><p>Concentrar presupuesto y mensajes donde la demanda ya existe.</p></div>
+<div class="grid">
+  <div class="card c8"><h3>Ingresos diarios y fechas de campaña</h3><div class="sub">u. m. por día · línea discontinua = media diaria (4.089 u. m.)</div><div id="ch-diario"></div>
+    <div class="insight">Los picos reales son la <b>semana Black Friday</b> (máx. 22 nov: 10,2 k) y <b>Cyber Monday Rusia</b> (27 ene: 10,4 k). El resto de fechas «especiales» apenas supera la media.</div></div>
+  <div class="card c4"><h3>Pulso de la campaña vs día normal</h3><div class="sub">Ingresos del día ÷ media diaria</div><div id="ch-camp"></div></div>
+  <div class="card c7"><h3>Ingresos por hora del día (UTC)</h3><div class="sub">Picos: 08–13 h y 18–20 h</div><div id="ch-hora"></div>
+    <div class="insight"><b>Tráfico frío</b> entre 09–13 h y 18–20 h; <b>retargeting</b> entre 08–13 h y a las 18 h. Fuera de esos tramos se puede recortar inversión.</div></div>
+  <div class="card c5">  <h3>Ingresos medios por día de la semana</h3><div class="sub">Media diaria oct–feb (u. m.)</div><div id="ch-dow"></div>
+      <div class="insight">Sábado y domingo ingresan un <b>17 % menos</b> que un día laborable medio: espacio para acciones de activación de fin de semana.</div></div>
+</div>
+
+<!-- 4 CLIENTES -->
+<div class="sec"><div class="n">4</div><h2>Quiénes compran: concentración, recurrencia y fuga</h2><p>Pocos clientes sostienen el negocio y la mayoría no vuelve.</p></div>
+<div class="grid">
+  <div class="card c4"><h3>Curva de concentración (Pareto)</h3><div class="sub">% acumulado de ingresos vs % de clientes (de mayor a menor gasto) · Gini 0,54</div><div id="ch-lorenz"></div>
+    <div class="insight"><b>10 %</b> de clientes = <b>42,4 %</b> de los ingresos; el 1 % superior ya aporta el 10,6 %.</div></div>
+  <div class="card c4"><h3>Recurrencia: el cuello de botella</h3><div class="sub">Anillo exterior: % clientes · interior: % ingresos</div><div id="ch-donut"></div>
+    <div class="insight"><b>78,8 %</b> compra una sola vez. El <b>21,2 %</b> que repite aporta el <b>46,7 %</b> de los ingresos.</div></div>
+  <div class="card c4"><h3>Retención por cohorte</h3><div class="sub">% de la cohorte que vuelve a comprar en meses posteriores</div><div id="ch-coh"></div>
+    <div class="insight">≈ <b>90 %</b> de los clientes nuevos no vuelve el mes siguiente: la retención ronda el 10 %.</div></div>
+  <div class="card c12"><h3>Estado de actividad de la base</h3><div class="sub">Activo ≤ 40 días · En riesgo 41–83 · Probable fuga &gt; 83 (calibrado con los intervalos de recompra)</div><div id="ch-estado"></div>
+    <div class="insight">El <b>65,9 %</b> de la base está en riesgo o fuga y concentra el <b>54,7 %</b> del gasto histórico. 1.520 clientes con gasto ≥ P75 suman <b>189.202 u. m.</b> recuperables.</div></div>
+</div>
+
+<!-- 5 RFM -->
+<div class="sec"><div class="n">5</div><h2>Segmentación RFM: a quién hablar y cómo</h2><p>8 arquetipos accionables según recencia, frecuencia y valor monetario.</p></div>
+<div class="grid">
+  <div class="card c7"><h3>% clientes vs % ingresos por segmento</h3><div class="legend"><span><i style="background:#6d7bb5"></i>% clientes</span><span><i style="background:var(--pink)"></i>% ingresos</span></div><div id="ch-seg"></div></div>
+  <div class="card c5"><h3>Ingresos por tramo de Recencia (R)</h3><div class="sub">R1 = más lejano · R5 = más reciente (u. m.)</div><div id="ch-r"></div>
+    <div class="insight">R4 + R5 concentran el <b>51,2 %</b> de los ingresos; el valor decae tras ~45 días sin comprar.</div>
+    <h3 style="margin-top:14px">Gasto medio por tramo monetario (M)</h3><div id="ch-m"></div></div>
+  <div class="card c12"><h3>Playbook por segmento prioritario</h3>
+    <div class="seg" style="margin-top:10px">
+      <div class="sc" style="--ac:var(--pink)"><h4>👑 Champions / VIP</h4><div class="p">43,96 %</div><div class="t">de ingresos · 1.950 clientes · 2,69 pedidos</div><ul><li>Club VIP y acceso anticipado</li><li>Upsell/cross-sell (+5 % ticket)</li><li>Alertas de inactividad</li></ul></div>
+      <div class="sc" style="--ac:var(--red)"><h4>⚠️ En riesgo (alto valor)</h4><div class="p">139,8 k</div><div class="t">22,5 % de ingresos · 113 días sin comprar</div><ul><li>Win-back automático a los 45 días</li><li>Muestra premium o −15 % su categoría</li><li>Reactivar 10 % = +13.978</li></ul></div>
+      <div class="sc" style="--ac:var(--amb)"><h4>🌱 Prometedores</h4><div class="p">87,3</div><div class="t">ticket 1ª compra (el más alto) · 408 clientes</div><ul><li>Ventana de 15 días para la 2ª compra</li><li>Complementarios + cupón 7 días</li><li>15 % repite = +5.343</li></ul></div>
+      <div class="sc" style="--ac:var(--cya)"><h4>🛍️ Clientes leales</h4><div class="p">21,3</div><div class="t">ticket medio · cesta de 5,8 productos</div><ul><li>Packs y rutinas completas</li><li>Umbral de envío gratis</li><li>El reto es el ticket, no la frecuencia</li></ul></div>
+    </div></div>
+</div>
+
+<!-- 6 PRODUCTO / TICKET -->
+<div class="sec"><div class="n">6</div><h2>Producto y ticket medio</h2><p>El gasto lo explican las unidades por cesta, no el precio unitario.</p></div>
+<div class="grid">
+  <div class="card c4"><h3>Compras por cada 100 vistas, según precio</h3><div class="sub">Banda de precio unitario (u. m.)</div><div id="ch-precio"></div>
+    <div class="insight">Los productos ≤ 2 u. m. convierten <b>17×</b> más que los &gt; 30. Aun así, los de &gt; 15 u. m. son el <b>4,6 %</b> de las compras y el <b>28 %</b> de los ingresos.</div></div>
+  <div class="card c4"><h3>Importe medio según tamaño de cesta</h3><div class="sub">u. m. por sesión de compra · % de sesiones bajo cada barra</div><div id="ch-cesta"></div>
+    <div class="insight">El <b>20,9 %</b> de las sesiones lleva 1–2 productos (22,2 u. m.) frente a <b>71,5</b> en cestas de 10+. Ticket medio global: <b>40,22 u. m.</b></div></div>
+  <div class="card c4"><h3>Catálogo: cola larga</h3><div class="sub">45.327 productos con actividad</div><div id="ch-cat"></div>
+    <div class="insight">El 20 % de los productos vendidos hace el <b>73 %</b> de la facturación; <b>20.249</b> productos se ven y nunca se compran. Correlación gasto–unidades <b>0,71</b> vs gasto–precio 0,22.</div></div>
+</div>
+
+<!-- 7 PLAN -->
+<div class="sec"><div class="n">7</div><h2>Plan de acción e impacto económico</h2><p>Tres palancas sobre segmentos de alto valor: +5,3 % de facturación del periodo.</p></div>
+<div class="grid">
+  <div class="card c6"><h3>Cascada de impacto (u. m.)</h3><div class="sub">Hipótesis conservadoras · importes brutos, antes de coste de descuentos y márgenes</div><div id="ch-water"></div></div>
+  <div class="card c6"><h3>Las 3 palancas</h3>
+    <div class="lever" style="grid-template-columns:1fr;margin-top:6px">
+      <div class="lv" style="--ac:var(--red)"><div class="k">① WIN-BACK · 1.714 clientes en riesgo de alto valor</div><div class="v">+13.978 u. m. <small style="font-size:14px;color:var(--mut)">+2,25 %</small></div><p>Reactivar al 10 % con un pedido igual a su ticket medio (81,55 u. m.).</p></div>
+      <div class="lv" style="--ac:var(--amb)"><div class="k">② 2ª COMPRA · 408 prometedores</div><div class="v">+5.343 u. m. <small style="font-size:14px;color:var(--mut)">+0,86 %</small></div><p>El 15 % repite en los primeros 15–21 días con ticket similar (87,30 u. m.).</p></div>
+      <div class="lv" style="--ac:var(--pink)"><div class="k">③ TICKET VIP · 1.950 Champions</div><div class="v">+13.663 u. m. <small style="font-size:14px;color:var(--mut)">+2,20 %</small></div><p>+5 % de ticket con cross-sell, packs y ventajas de fidelidad.</p></div>
+    </div></div>
+</div>
+<div class="card c12" style="margin-top:16px"><h3>Hoja de ruta 90 días</h3>
+  <div class="road" style="margin-top:12px">
+    <div class="rs" style="--ac:var(--pink)"><span class="d">Días 0–30 · Quick wins</span><h4>Cortar fugas</h4><ul><li>Secuencia de carrito abandonado (1 h · 24 h · 72 h)</li><li>Win-back automático a clientes de alto valor a los 45 días</li><li>Barra de envío gratis en carrito (umbral ≈ 35 u. m.)</li><li>Reasignar pujas a franjas 08–13 h y 18–20 h</li></ul></div>
+    <div class="rs" style="--ac:var(--amb)"><span class="d">Días 31–60 · Fidelización</span><h4>Segunda compra y VIP</h4><ul><li>Onboarding post-compra 21 días (uso → complementarios → cupón)</li><li>Club VIP para Champions y alertas de inactividad</li><li>Bundles «rutina completa» −10 %</li><li>Calendario de campañas: foco en Black Friday y Cyber Monday</li></ul></div>
+    <div class="rs" style="--ac:var(--cya)"><span class="d">Días 61–90 · Escalar</span><h4>Personalización</h4><ul><li>Recomendador item-item (cross-sell en ficha, carrito y email)</li><li>Tests A/B con grupo de control y medición de margen incremental</li><li>Instrumentar coste, descuentos, devoluciones y canal</li><li>Auditar compras extremas (hasta 506 uds./cliente)</li></ul></div>
+  </div></div>
+
+<footer>
+  <b>Fuente y metodología.</b> Tablón analítico del ecommerce (2.074.026 eventos tras limpieza: sin nulos de sesión ni precios ≤ 0), notebooks de análisis y documentos <i>analisis.md</i> e <i>informe_customer_analytics_rfm.md</i>. <b>Cliente</b> = usuario con ≥ 1 compra; <b>sesión de compra</b> = sesión con evento <i>purchase</i>. Franjas horarias en UTC. Conversión = sesiones con compra / sesiones totales.<br>
+  <b>Límites.</b> Ventana de 5 meses (sin LTV de vida completa ni estacionalidad anual). Sin datos de margen, coste, descuentos, devoluciones, canal ni inversión publicitaria. Los escenarios de impacto son <b>ilustrativos, brutos y no una previsión</b>; deben validarse con tests A/B y grupo de control. El valor de carritos abandonados es una aproximación (añadidos − retirados).
+</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+/* ---------- utilidades ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const fmt=(n,d=0)=>{const s=Math.abs(n).toFixed(d);let [i,f]=s.split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0?'-':'')+i+(f?','+f:'')};
+const K=n=>n>=1000?fmt(n/1000,n>=100000?0:1)+' k':fmt(n);
+const C={pink:'#ff4d8d',vio:'#8b5cf6',cya:'#22d3ee',amb:'#fbbf24',gre:'#34d399',red:'#fb7185',mut:'#6d7bb5'};
+const tip=$('#tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(t){tip.innerHTML=t.dataset.tip;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-270)+'px';tip.style.top=(e.clientY+14)+'px'}else tip.style.opacity=0});
+const defs=`<defs>
+<linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+<linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#fb7185"/></linearGradient>
+<linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+<linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6aa8"/><stop offset="1" stop-color="#2d3a6b"/></linearGradient>
+<linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient>
+</defs>`;
+const put=(id,html)=>{$(id).innerHTML=html};
+const stagger=(i,s=.05)=>`style="animation-delay:${(i*s).toFixed(2)}s"`;
+
+/* ---------- KPIs ---------- */
+const kp=[
+ {ic:'💶',v:621550,l:'Facturación total',s:' u. m.',d:'124,3 k u. m. de media mensual',ac:C.pink,dec:0},
+ {ic:'🧑‍🤝‍🧑',v:11040,l:'Clientes (≥ 1 compra)',s:'',d:'6,7 % de los 163.765 usuarios',ac:C.vio,dec:0},
+ {ic:'🎯',v:3.46,l:'Conversión de sesión',s:'%',d:'15.452 de 446.054 sesiones',ac:C.cya,dec:2},
+ {ic:'🧺',v:40.22,l:'Ticket medio por sesión',s:' u. m.',d:'mediana 28,65 · 8,3 uds./pedido',ac:C.amb,dec:2},
+ {ic:'🔁',v:21.2,l:'Clientes que repiten',s:'%',d:'aportan el 46,7 % de los ingresos',ac:C.gre,dec:1},
+ {ic:'🚪',v:87.1,l:'Abandono de carrito',s:'%',d:'sesiones con carrito sin compra',ac:C.red,dec:1}
+];
+put('#kpis',kp.map((k,i)=>`<div class="kpi" style="--ac:${k.ac}"><div class="ic">${k.ic}</div><div class="v"><span class="cnt" data-v="${k.v}" data-d="${k.dec}">0</span><small>${k.s}</small></div><div class="l">${k.l}</div><div class="d">${k.d}</div></div>`).join(''));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,v=+el.dataset.v,d=+el.dataset.d,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1300),q=1-Math.pow(1-p,3);el.textContent=fmt(v*q,d);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);io.unobserve(el)}}),{threshold:.4});
+document.querySelectorAll('.cnt').forEach(el=>io.observe(el));
+
+/* ---------- barras verticales ---------- */
+function vbars(o){
+  const W=o.w||640,H=o.h||280,m={l:36,r:o.line?40:10,t:26,b:o.bl||34},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const max=o.max||Math.max(...o.data.map(d=>d.v))*(o.line?1.55:1.12),n=o.data.length,bw=iw/n,w=bw*(o.bwr||.62);
+  let s=`<svg viewBox="0 0 ${W} ${H}">${defs}`;
+  for(let i=0;i<=4;i++){const y=m.t+ih-ih*i/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/>`+(o.noy?'':`<text x="${m.l-6}" y="${y+4}" text-anchor="end">${o.yf?o.yf(max*i/4):K(max*i/4)}</text>`)}
+  o.data.forEach((d,i)=>{const h=ih*d.v/max,x=m.l+bw*i+(bw-w)/2,y=m.t+ih-h;
+    s+=`<rect class="bar" ${stagger(i)} data-tip="${d.tip||d.l+': '+fmt(d.v,o.dec||0)}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(8,w/3)}" fill="${d.c||'url(#gP)'}"/>`;
+    if(!o.nov)s+=`<text class="val" x="${x+w/2}" y="${y-6}" text-anchor="middle">${o.vf?o.vf(d.v):K(d.v)}</text>`;
+    s+=`<text x="${x+w/2}" y="${H-m.b+16}" text-anchor="middle">${d.l}</text>`;
+    if(d.l2)s+=`<text x="${x+w/2}" y="${H-m.b+29}" text-anchor="middle" style="fill:#c9d0ee">${d.l2}</text>`});
+  if(o.line){const L=o.line,mn=L.min,mx=L.max,bh=ih*.26;const pts=L.v.map((v,i)=>[m.l+bw*i+bw/2,m.t+bh-bh*(v-mn)/(mx-mn)]);
+    s+=`<rect x="${m.l}" y="${m.t-8}" width="${iw}" height="${bh+26}" rx="10" fill="rgba(34,211,238,.07)"/><text x="${m.l+8}" y="${m.t+2}" style="fill:${C.cya}">Conversión de sesión</text>`;
+    s+=`<path class="draw" pathLength="1000" style="--len:1000" d="${pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ')}" fill="none" stroke="${C.cya}" stroke-width="3"/>`;
+    pts.forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#0b1020" stroke="${C.cya}" stroke-width="3" data-tip="${L.tip[i]}"/><text x="${p[0]}" y="${p[1]-11}" text-anchor="middle" style="fill:${C.cya};font-weight:700">${fmt(L.v[i],2)}%</text>`)}
+  return s+'</svg>'}
+
+put('#ch-mensual',vbars({data:[{l:'Oct',v:116519},{l:'Nov',v:146491},{l:'Dic',v:102034},{l:'Ene',v:135174},{l:'Feb',v:121331}].map((d,i)=>({...d,tip:`<b>${d.l}</b><br>Ingresos: ${fmt(d.v)} u. m.`,c:i==1?'url(#gA)':'url(#gP)'})),h:320,noy:true,
+  line:{min:3.1,max:4.1,v:[3.27,3.96,3.44,3.40,3.29],tip:['Conversión oct: 3,27 %','Conversión nov: 3,96 %','Conversión dic: 3,44 %','Conversión ene: 3,40 %','Conversión feb: 3,29 %']}}));
+
+/* nuevos vs conocidos (apilado) */
+(function(){const meses=['Oct','Nov','Dic','Ene','Feb'],nue=[2524,2640,1933,2089,1854],con=[0,465,582,763,796];
+ const W=520,H=300,m={l:36,r:10,t:26,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,max=3500,bw=iw/5,w=bw*.6;let s=`<svg viewBox="0 0 ${W} ${H}">${defs}`;
+ for(let i=0;i<=4;i++){const y=m.t+ih-ih*i/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${K(max*i/4)}</text>`}
+ meses.forEach((mm,i)=>{const x=m.l+bw*i+(bw-w)/2,h1=ih*nue[i]/max,h2=ih*con[i]/max,y1=m.t+ih-h1,y2=y1-h2;
+  s+=`<rect class="bar" ${stagger(i)} data-tip="<b>${mm}</b><br>Nuevos: ${fmt(nue[i])}" x="${x}" y="${y1}" width="${w}" height="${h1}" rx="6" fill="url(#gC)"/>`;
+  if(h2>0)s+=`<rect class="bar" ${stagger(i)} data-tip="<b>${mm}</b><br>Ya conocidos: ${fmt(con[i])}" x="${x}" y="${y2}" width="${w}" height="${h2}" rx="6" fill="url(#gA)"/>`;
+  s+=`<text class="val" x="${x+w/2}" y="${y1+16}" text-anchor="middle" style="fill:#06222b">${fmt(nue[i])}</text>`;
+  if(h2>20)s+=`<text class="val" x="${x+w/2}" y="${y2+15}" text-anchor="middle" style="fill:#3b1d00">${fmt(con[i])}</text>`;
+  s+=`<text x="${x+w/2}" y="${H-10}" text-anchor="middle">${mm}</text>`});
+ s+='</svg><div class="legend"><span><i style="background:var(--cya)"></i>Nuevos en la ventana</span><span><i style="background:var(--amb)"></i>Ya conocidos</span></div>';put('#ch-nuevos',s)})();
+
+/* ---------- embudo ---------- */
+(function(){const st=[{l:'Sesiones totales',v:446054,p:100,c:'linear-gradient(90deg,#6366f1,#8b5cf6)'},{l:'Sesiones con carrito',v:97143,p:21.8,c:'linear-gradient(90deg,#8b5cf6,#d946ef)'},{l:'Sesiones con compra',v:15452,p:3.46,c:'linear-gradient(90deg,#ff4d8d,#fb7185)'}];
+ put('#funnel',st.map((s,i)=>`<div class="fstep" data-tip="${s.l}: ${fmt(s.v)} (${fmt(s.p,2)} % de las sesiones)" style="width:${[100,74,48][i]}%;background:${s.c}"><span>${s.l}</span><em>${fmt(s.v)}</em><span>${fmt(s.p,s.p<10?2:1)} %</span></div>`).join('')+`<div style="width:100%;margin-top:14px"><div class="sub" style="margin-bottom:6px">De las 97.143 sesiones con carrito…</div><div style="display:flex;height:46px;border-radius:12px;overflow:hidden;font-weight:700;font-size:13px"><div data-tip="12.562 sesiones compran" style="width:12.9%;background:var(--gre);color:#06130d;display:grid;place-items:center">12,9%</div><div data-tip="84.581 sesiones abandonan" style="width:87.1%;background:linear-gradient(90deg,#fb7185,#e11d48);display:grid;place-items:center">87,1 % abandona sin comprar</div></div></div>`)})();
+put('#ch-evt',vbars({data:[{l:'Vistas',v:100,c:'url(#gD)'},{l:'Añadir carrito',v:59.75,c:'url(#gC)'},{l:'Sacar carrito',v:42.68,c:'url(#gA)'},{l:'Compras',v:13.27,c:'url(#gP)'}],w:520,h:200,yf:v=>fmt(v),vf:v=>fmt(v,1),max:115,bl:30}));
+
+/* ---------- diario ---------- */
+(function(){const dd=[3819,3699,4649,3285,2609,2636,4638,4089,4167,4369,3347,2404,3129,4020,3152,3562,4606,3405,2322,3949,3644,4170,5057,4708,2753,2248,4138,4825,4236,4705,4178,3048,3360,3902,3274,3762,4573,8105,8335,2269,3395,4653,4144,3966,3434,4260,2630,3433,4027,3693,3808,7783,10168,7683,8045,2919,2863,2895,7871,8357,5838,3369,4029,3403,3752,3035,3565,2918,3770,4977,4869,3892,4867,3076,3464,2963,4162,3717,3175,3913,3480,2341,2698,3525,3953,3466,3154,2602,2008,1729,1561,600,1434,2580,2722,3480,4387,3315,3721,3772,4939,4302,3373,4386,5286,5346,5027,4896,4033,3872,3837,5141,5082,4813,4172,4210,3830,4731,10360,8531,3852,3130,2613,3197,4159,5422,4101,4350,4018,3004,4093,4775,4630,4831,5620,3888,4405,3117,3307,4397,4716,4754,4094,5033,3577,3188,3559,4478,4635,5207,3569,3207];
+ const W=760,H=300,m={l:40,r:14,t:30,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b,max=12000,n=dd.length,X=i=>m.l+iw*i/(n-1),Y=v=>m.t+ih-ih*v/max;
+ const dayIdx=d=>Math.round((Date.UTC(...d.split('-').map((x,i)=>i==1?x-1:+x))-Date.UTC(2019,9,1))/864e5);
+ let s=`<svg viewBox="0 0 ${W} ${H}">${defs}`;for(let i=0;i<=4;i++){const y=m.t+ih-ih*i/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${K(max*i/4)}</text>`}
+ const line=dd.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+ s+=`<path class="fadein" d="${line} L${X(n-1)} ${Y(0)} L${X(0)} ${Y(0)}Z" fill="url(#gArea)"/><path class="draw" pathLength="1000" style="--len:1000" d="${line}" fill="none" stroke="#a78bfa" stroke-width="2"/>`;
+ s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(4089)}" y2="${Y(4089)}" stroke="${C.amb}" stroke-dasharray="5 5"/><text x="${W-m.r}" y="${Y(4089)-5}" text-anchor="end" style="fill:${C.amb}">media 4.089</text>`;
+ [['2019-10-01','oct'],['2019-11-01','nov'],['2019-12-01','dic'],['2020-01-01','ene'],['2020-02-01','feb']].forEach(([d,l])=>{const i=dayIdx(d);s+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle">${l}</text><line x1="${X(i)}" x2="${X(i)}" y1="${m.t+ih}" y2="${m.t+ih+5}" stroke="rgba(255,255,255,.3)"/>`});
+ const camp=[['2019-10-31','Halloween',4178],['2019-11-11','Singles Day',4653],['2019-11-29','Black Friday',8357],['2019-12-02','Cyber Mon. Int.',4029],['2019-12-12','12.12',4867],['2020-01-01','Año Nuevo',1434],['2020-01-07','Navidad ort.',3721],['2020-01-27','Cyber Mon. Rusia',10360],['2020-02-14','San Valentín',4405],['2020-02-23','Def. Patria',3188]];
+ camp.forEach(([d,l,v])=>{const i=dayIdx(d),big=v>7000;s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${big?7:4.5}" fill="${big?C.pink:'#0b1020'}" stroke="${big?'#fff':C.pink}" stroke-width="2" data-tip="<b>${l}</b> (${d})<br>${fmt(v)} u. m. · ${fmt(v/4089,2)}× la media"/>`;
+  if(big)s+=`<text class="val" x="${X(i)+(i>100?-10:-8)}" y="${Y(v)-12}" text-anchor="end" style="fill:#fff;paint-order:stroke;stroke:#0d1428;stroke-width:4px">${l}</text>`});
+ s+=`<rect x="${X(dayIdx('2019-11-22'))}" y="${m.t}" width="${X(7)-X(0)}" height="${ih}" fill="${C.pink}" opacity=".1" rx="6"/><text x="${X(dayIdx('2019-11-26'))}" y="${m.t+10}" text-anchor="middle" style="fill:#ffb3cd">semana BF</text>`;
+ put('#ch-diario',s+'</svg><div class="legend"><span><i style="background:#a78bfa"></i>Ingresos diarios</span><span><i style="background:var(--pink)"></i>Fecha de campaña</span></div>')})();
+
+/* campañas: múltiplos */
+(function(){const cs=[['Cyber Mon. Rusia',10360],['Black Friday',8357],['12.12',4867],['Singles Day',4653],['San Valentín',4405],['Halloween',4178],['Cyber Mon. Int.',4029],['Navidad ort.',3721],['Def. Patria',3188],['Año Nuevo',1434]].map(([l,v])=>({l,v,x:v/4089}));
+ const W=420,rh=30,H=cs.length*rh+24,lw=112,iw=W-lw-44,max=2.8;let s=`<svg viewBox="0 0 ${W} ${H}">${defs}`;
+ s+=`<line x1="${lw+iw/max}" x2="${lw+iw/max}" y1="0" y2="${H-18}" stroke="${C.amb}" stroke-dasharray="4 4"/><text x="${lw+iw/max}" y="${H-4}" text-anchor="middle" style="fill:${C.amb}">1× = día medio</text>`;
+ cs.forEach((c,i)=>{const y=i*rh+4,w=iw*c.x/max;s+=`<text x="${lw-8}" y="${y+16}" text-anchor="end" style="fill:#d6dcf5">${c.l}</text><rect class="barh" ${stagger(i)} data-tip="${c.l}: ${fmt(c.v)} u. m. (${fmt(c.x,2)}×)" x="${lw}" y="${y}" width="${w}" height="20" rx="7" fill="${c.x>=2?'url(#gP)':'url(#gD)'}"/><text class="val" x="${lw+w+6}" y="${y+15}">${fmt(c.x,1)}×</text>`});
+ put('#ch-camp',s+'</svg><div class="insight" style="border-color:var(--amb)">Solo <b>2 de 10</b> fechas duplican la media diaria; no reasignar presupuesto solo por calendario.</div>')})();
+
+/* hora */
+(function(){const h=[4414,5013,5540,7607,10834,15673,25668,28876,35162,37888,39149,42671,41803,38786,36814,32303,31198,30799,37957,34924,35648,22577,12773,7470];
+ put('#ch-hora',vbars({data:h.map((v,i)=>({l:String(i),v,c:(i>=8&&i<=13)||(i>=18&&i<=20)?'url(#gP)':'url(#gD)',tip:`<b>${i}:00 h</b><br>${fmt(v)} u. m.`})),w:680,h:270,nov:true,bwr:.74}))})();
+put('#ch-dow',vbars({data:[['Lun',4398],['Mar',4149],['Mié',4044],['Jue',4618],['Vie',4253],['Sáb',3356],['Dom',3806]].map(([l,v])=>({l,v,c:v>4500?'url(#gA)':(l=='Sáb'||l=='Dom')?'url(#gD)':'url(#gC)',tip:`<b>${l}</b><br>${fmt(v)} u. m. de media diaria`})),w:520,h:270}));
+
+/* ---------- Lorenz ---------- */
+(function(){const P=[[0,0],[10,42.4],[20,58.9],[30,69.8],[40,78.0],[50,84.7],[60,89.7],[70,93.6],[80,96.5],[90,98.6],[100,100]];
+ const W=400,H=330,m={l:40,r:14,t:16,b:38},iw=W-m.l-m.r,ih=H-m.t-m.b,X=v=>m.l+iw*v/100,Y=v=>m.t+ih-ih*v/100;
+ let s=`<svg viewBox="0 0 ${W} ${H}">${defs}`;[0,25,50,75,100].forEach(v=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}%</text><text x="${X(v)}" y="${H-18}" text-anchor="middle">${v}%</text>`);
+ const d=P.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join(' ');
+ s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(100)}" stroke="rgba(255,255,255,.35)" stroke-dasharray="5 5"/><text x="${X(62)}" y="${Y(52)}" transform="rotate(-37 ${X(62)} ${Y(52)})" text-anchor="middle">reparto igualitario</text>`;
+ s+=`<path class="fadein" d="${d} L${X(100)} ${Y(0)} Z" fill="rgba(255,77,141,.18)"/><path class="draw" pathLength="1000" style="--len:1000" d="${d}" fill="none" stroke="${C.pink}" stroke-width="3.5"/>`;
+ [[10,42.4],[20,58.9],[50,84.7]].forEach(([a,b])=>s+=`<circle cx="${X(a)}" cy="${Y(b)}" r="5.5" fill="#fff" stroke="${C.pink}" stroke-width="3" data-tip="Top ${a} % de clientes = ${b} % de ingresos"/><text class="val" x="${X(a)+9}" y="${Y(b)+16}">${a}% → ${fmt(b,1)}%</text>`);
+ s+=`<text x="${W/2}" y="${H-2}" text-anchor="middle">% de clientes (mayor → menor gasto)</text></svg>`;put('#ch-lorenz',s)})();
+
+/* ---------- donut doble ---------- */
+(function(){const W=360,cx=180,cy=170,H=340;function ring(r,w,parts,off){let a=-Math.PI/2,s='';const L=2*Math.PI*r;parts.forEach((p,i)=>{const len=L*p.v/100;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${p.c}" stroke-width="${w}" stroke-dasharray="${len-3} ${L}" stroke-dashoffset="${-(L*(parts.slice(0,i).reduce((q,z)=>q+z.v,0))/100)}" transform="rotate(-90 ${cx} ${cy})" data-tip="${p.t}" style="transition:.3s"/>`});return s}
+ let s=`<svg viewBox="0 0 ${W} ${H}">`+ring(120,30,[{v:78.8,c:'#5b6aa8',t:'78,8 % de clientes compran 1 vez'},{v:21.2,c:C.gre,t:'21,2 % de clientes repiten'}])+ring(80,30,[{v:53.3,c:'#8b5cf6',t:'53,3 % de ingresos (1 compra)'},{v:46.7,c:C.pink,t:'46,7 % de ingresos (repiten)'}])+
+ `<text x="${cx}" y="${cy-2}" text-anchor="middle" class="val" style="font-size:30px">21,2%</text><text x="${cx}" y="${cy+16}" text-anchor="middle">repite → 46,7 % ingresos</text></svg>
+ <div class="legend" style="justify-content:center"><span><i style="background:#5b6aa8"></i>1 compra (clientes 78,8 %)</span><span><i style="background:var(--gre)"></i>Repite (21,2 %)</span><span><i style="background:#8b5cf6"></i>Ingresos 1 compra 53,3 %</span><span><i style="background:var(--pink)"></i>Ingresos repite 46,7 %</span></div>`;put('#ch-donut',s)})();
+
+/* ---------- cohortes ---------- */
+(function(){const rows=[['Cohorte nov',[9.58,9.96,7.69]],['Cohorte dic',[10.43,7.77,null]],['Cohorte ene',[11.76,null,null]]];
+ const col=v=>v==null?'rgba(255,255,255,.03)':`rgba(255,77,141,${.2+v/14})`;
+ let s='<div class="hm"><div class="h"></div><div class="h">M+1</div><div class="h">M+2</div><div class="h">M+3</div>';
+ rows.forEach(r=>{s+=`<div class="r">${r[0]}</div>`+r[1].map(v=>`<div style="background:${col(v)}" data-tip="${v==null?'sin datos':'Retención '+fmt(v,2)+' %'}">${v==null?'–':fmt(v,1)+'%'}</div>`).join('')});
+ put('#ch-coh',s+'</div><div class="sub" style="margin-top:12px">Cohorte = clientes cuya 1ª compra observada fue ese mes (sin compra el mes anterior).</div><div class="big" style="margin-top:8px"><div class="bn"><div class="v" style="color:var(--pink)">≈10<small>%</small></div><div class="l">vuelve a comprar en el mes siguiente</div></div><div class="bn"><div class="v" style="color:var(--cya)">31<small> u. m.</small></div><div class="l">LTV mediano de las cohortes (media ≈ 50)</div></div></div>')})();
+
+/* ---------- estado ---------- */
+(function(){const rows=[['% de clientes',[34.1,25.8,40.1]],['% de ingresos históricos',[45.3,23.2,31.5]]];const cols=[C.gre,C.amb,C.red],nm=['Activo','En riesgo','Probable fuga'];
+ const W=1100,H=130,lw=170,iw=W-lw-10;let s=`<svg viewBox="0 0 ${W} ${H}">`;
+ rows.forEach((r,ri)=>{let x=lw;const y=ri*56+8;s+=`<text x="${lw-10}" y="${y+24}" text-anchor="end" style="fill:#d6dcf5;font-size:13px">${r[0]}</text>`;
+  r[1].forEach((v,i)=>{const w=iw*v/100;s+=`<rect class="barh" ${stagger(i,.15)} x="${x}" y="${y}" width="${w-3}" height="38" rx="10" fill="${cols[i]}" opacity=".92" data-tip="${nm[i]}: ${fmt(v,1)} %"/><text class="val" x="${x+w/2}" y="${y+25}" text-anchor="middle" style="fill:#06130d;font-size:14px">${nm[i]} · ${fmt(v,1)}%</text>`;x+=w})});
+ put('#ch-estado',s+'</svg>')})();
+
+/* ---------- segmentos ---------- */
+(function(){const sg=[['Champions / VIP',17.66,43.96],['En riesgo (alto valor)',15.53,22.49],['Potenciales / atención',12.93,8.04],['Clientes leales',17.70,7.99],['Clientes medios',15.02,6.68],['Prometedores',3.70,5.73],['Hibernando / perdidos',11.55,2.96],['Nuevos / recientes',5.91,2.16]];
+ const W=700,rh=62,H=sg.length*rh+10,lw=160,iw=W-lw-50,max=48;let s=`<svg viewBox="0 0 ${W} ${H}">${defs}`;
+  sg.forEach((g,i)=>{const y=i*rh+4;s+=`<text x="${lw-10}" y="${y+28}" text-anchor="end" style="fill:#e6e9fa;font-size:12.5px;font-weight:600">${g[0]}</text>
+  <rect class="barh" ${stagger(i)} data-tip="${g[0]}<br>${fmt(g[1],2)} % de clientes" x="${lw}" y="${y}" width="${iw*g[1]/max}" height="22" rx="7" fill="#6d7bb5"/><text x="${lw+iw*g[1]/max+6}" y="${y+16}">${fmt(g[1],1)}%</text>
+  <rect class="barh" ${stagger(i,.07)} data-tip="${g[0]}<br>${fmt(g[2],2)} % de ingresos" x="${lw}" y="${y+26}" width="${iw*g[2]/max}" height="22" rx="7" fill="${g[2]>g[1]?'url(#gP)':'#c04e7a'}"/><text class="val" x="${lw+iw*g[2]/max+6}" y="${y+42}">${fmt(g[2],1)}%</text>`});
+ put('#ch-seg',s+'</svg>')})();
+put('#ch-r',vbars({data:[['R1',91878],['R2',102966],['R3',108301],['R4',133188],['R5',185217]].map(([l,v],i)=>({l,v,c:i>2?'url(#gG)':'url(#gD)',tip:`<b>${l}</b><br>${fmt(v)} u. m.`})),w:480,h:210}));
+put('#ch-m',vbars({data:[['M1',9.92],['M2',19.01],['M3',32.98],['M4',53.69],['M5',165.9]].map(([l,v],i)=>({l,v,c:i==4?'url(#gA)':'url(#gC)',tip:`<b>${l}</b><br>Gasto medio ${fmt(v,2)} u. m.`})),w:480,h:190,vf:v=>fmt(v,1),yf:v=>fmt(v),bl:28}));
+
+/* ---------- producto / ticket ---------- */
+put('#ch-precio',vbars({data:[['≤2',28.8,'7,5 %'],['2–4',15.5,'16,4 %'],['4–7',11.6,'24,6 %'],['7–15',8.7,'23,5 %'],['15–30',5.4,'13,9 %'],['>30',1.7,'14,1 %']].map(([l,v,r],i)=>({l,l2:r,v,c:'url(#gC)',tip:`<b>${l} u. m.</b><br>${fmt(v,1)} compras por 100 vistas<br>${r} de los ingresos`})),w:420,h:290,vf:v=>fmt(v,1),yf:v=>fmt(v),bl:46})+'<div class="legend" style="justify-content:center"><span>Debajo: % de ingresos de cada banda</span></div>');
+put('#ch-cesta',vbars({data:[['1',23.63,'10,0 %'],['2',20.85,'10,9 %'],['3–4',24.13,'20,8 %'],['5–9',34.75,'30,1 %'],['10+',71.45,'28,1 %']].map(([l,v,p],i)=>({l,l2:p,v,c:i>=3?'url(#gG)':'url(#gA)',tip:`<b>${l} productos</b><br>Importe medio ${fmt(v,2)} u. m.<br>${p} de las sesiones`})),w:420,h:290,vf:v=>fmt(v,1),yf:v=>fmt(v),bl:46})+'<div class="legend" style="justify-content:center"><span>Debajo: % de sesiones de compra</span></div>');
+(function(){const rows=[['Productos con actividad',45327,100,'#5b6aa8'],['Vistos',43271,95.5,'#8b5cf6'],['Con carrito',37364,82.4,'#d946ef'],['Comprados',23477,51.8,C.pink]];
+ const W=420,rh=46,H=rows.length*rh+60,lw=0;let s=`<svg viewBox="0 0 ${W} ${H}">${defs}`;
+ rows.forEach((r,i)=>{const y=i*rh,w=W*r[2]/100;s+=`<text x="0" y="${y+11}" style="fill:#d6dcf5;font-size:12px">${r[0]}</text><rect class="barh" ${stagger(i)} data-tip="${r[0]}: ${fmt(r[1])} (${fmt(r[2],1)} %)" x="0" y="${y+16}" width="${w}" height="20" rx="7" fill="${r[3]}"/><text class="val" x="${Math.min(w-8,W-8)}" y="${y+31}" text-anchor="end">${fmt(r[1])} · ${fmt(r[2],1)}%</text>`});
+ const y=rows.length*rh+6;s+=`<g class="fadein"><rect x="0" y="${y}" width="${W/3.2}" height="44" rx="12" fill="rgba(255,77,141,.16)" stroke="${C.pink}"/><text class="val" x="10" y="${y+19}" style="font-size:18px">72 %</text><text x="10" y="${y+35}">vendidos &lt; 5 veces</text>
+ <rect x="${W/3.2+10}" y="${y}" width="${W/3.2}" height="44" rx="12" fill="rgba(251,113,133,.16)" stroke="${C.red}"/><text class="val" x="${W/3.2+20}" y="${y+19}" style="font-size:18px">20.249</text><text x="${W/3.2+20}" y="${y+35}">vistos, no comprados</text>
+ <rect x="${2*W/3.2+20}" y="${y}" width="${W-2*W/3.2-20}" height="44" rx="12" fill="rgba(52,211,153,.16)" stroke="${C.gre}"/><text class="val" x="${2*W/3.2+30}" y="${y+19}" style="font-size:18px">73 %</text><text x="${2*W/3.2+30}" y="${y+35}">ingresos en el top 20 %</text></g>`;
+ put('#ch-cat',s+'</svg>')})();
+
+/* ---------- cascada ---------- */
+(function(){const st=[['Win-back',13978,0,C.red],['2ª compra',5343,13978,C.amb],['Ticket VIP',13663,19321,C.pink]],tot=32983;
+ const W=620,H=310,m={l:44,r:10,t:30,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b,max=36000,bw=iw/4,w=bw*.62,Y=v=>m.t+ih-ih*v/max;let s=`<svg viewBox="0 0 ${W} ${H}">${defs}`;
+ for(let i=0;i<=4;i++){const y=m.t+ih-ih*i/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${K(max*i/4)}</text>`}
+ st.forEach((a,i)=>{const x=m.l+bw*i+(bw-w)/2;s+=`<rect class="bar" ${stagger(i,.2)} data-tip="<b>${a[0]}</b><br>+${fmt(a[1])} u. m." x="${x}" y="${Y(a[2]+a[1])}" width="${w}" height="${Y(a[2])-Y(a[2]+a[1])}" rx="8" fill="${a[3]}"/><text class="val" x="${x+w/2}" y="${Y(a[2]+a[1])-7}" text-anchor="middle">+${fmt(a[1])}</text><text x="${x+w/2}" y="${H-12}" text-anchor="middle">${a[0]}</text>`;
+  if(i<2)s+=`<line x1="${x+w}" x2="${x+bw}" y1="${Y(a[2]+a[1])}" y2="${Y(a[2]+a[1])}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/>`});
+ const x=m.l+bw*3+(bw-w)/2;s+=`<rect class="bar" ${stagger(3,.2)} data-tip="<b>Total plan</b><br>+${fmt(tot)} u. m. (+5,31 %)" x="${x}" y="${Y(tot)}" width="${w}" height="${Y(0)-Y(tot)}" rx="8" fill="url(#gG)"/><text class="val" x="${x+w/2}" y="${Y(tot)-24}" text-anchor="middle" style="font-size:15px">+${fmt(tot)}</text><text class="val" x="${x+w/2}" y="${Y(tot)-8}" text-anchor="middle" style="fill:${C.gre}">+5,31 %</text><text x="${x+w/2}" y="${H-12}" text-anchor="middle">TOTAL</text></svg>`;
+ put('#ch-water',s)})();
+</script>
+</body>
+</html>
