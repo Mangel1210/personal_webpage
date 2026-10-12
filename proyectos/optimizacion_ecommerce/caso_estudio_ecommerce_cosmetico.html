@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Customer Analytics & CRO | Caso de Estudio - Miguel López</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../src/assets/css/normalize.css">
+    <link rel="stylesheet" href="../../src/assets/css/case_study.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../src/assets/img/LogoDef.png">
+
+    <!-- Meta Descripción para Google -->
+    <meta name="description" content="Caso de estudio analítico sobre Customer Analytics y CRO para un e-commerce de cosmética. Diagnóstico de funnel, abandono de carrito, segmentación RFM e impacto de +5.31% en facturación.">
+
+    <!-- Meta Palabras Clave -->
+    <meta name="keywords" content="Customer Analytics, CRO, E-commerce Analytics, RFM Segmentation, Funnel Optimization, Customer Lifetime Value, Python, Data Science, Miguel López">
+
+    <!-- Open Graph para LinkedIn / Previsualización al compartir -->
+    <meta property="og:title" content="E-commerce Customer Analytics & CRO | Caso de Estudio">
+    <meta property="og:description" content="Análisis de 2.07M de eventos para optimizar la conversión, retención y ticket medio de un e-commerce de cosmética con un plan de acción de +32.9k u.m. (+5.31%).">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://miguellopezb.com/proyectos/ecommerce_cosmetics/caso_estudio_cosmetics.html">
+    <meta property="og:image" content="https://miguellopezb.com/proyectos/ecommerce_cosmetics/preview.webp">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="E-commerce Customer Analytics & CRO | Miguel López">
+    <meta name="twitter:description" content="Optimización de conversiones, abandono de carrito y segmentación RFM para e-commerce de cosmética.">
+    <meta name="twitter:image" content="https://miguellopezb.com/proyectos/ecommerce_cosmetics/preview.webp">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://miguellopezb.com/proyectos/ecommerce_cosmetics/caso_estudio_cosmetics.html">
+
+    <!-- Datos Estructurados JSON-LD (Schema.org / TechArticle) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "E-commerce Customer Analytics & CRO: Crecer convirtiendo, reteniendo y monetizando mejor",
+      "description": "Diagnóstico integral de e-commerce sobre 2.07M de eventos, identificando fugas en carrito y diseñando un plan RFM con un impacto de +5.31% en ingresos.",
+      "author": {
+        "@type": "Person",
+        "name": "Miguel Angel López Bernal",
+        "jobTitle": "Data Scientist & Quantitative Risk Analyst",
+        "url": "https://miguellopezb.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Miguel Angel López Bernal"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://miguellopezb.com/proyectos/ecommerce_cosmetics/caso_estudio_cosmetics.html"
+      },
+      "keywords": [
+        "Customer Analytics",
+        "Conversion Rate Optimization",
+        "RFM Segmentation",
+        "E-commerce Analytics",
+        "Cohort Analysis",
+        "Python"
+      ],
+      "inLanguage": "es"
+    }
+    </script>
+</head>
+
+
+<body>
+
+    <!-- Encabezado unificado -->
+    <header class="cs-header">
+        <div class="cs-nav-container">
+            <a href="../../index.html" class="cs-logo">
+                <img src="../../src/assets/img/LogoDef1.png" alt="Miguel López Logo" width="160" height="40">
+            </a>
+            <nav class="cs-nav">
+                <a href="../../index.html#about">Sobre mí</a>
+                <a href="../../index.html#projects">Proyectos</a>
+                <a href="../../index.html#contact">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cs-main">
+        <style>
+            /* ============================================================
+               Estilos auxiliares E-commerce Cosmética — prefijo "cs-"
+            ============================================================ */
+            .cs-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0 4px; }
+            .cs-kpi-card { background: #16161a; border: 1px solid #262633; border-left: 4px solid #ff4d8d; border-radius: 10px; padding: 16px 18px; }
+            .cs-kpi-card .cs-kpi-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #ff85b2; margin-bottom: 8px; }
+            .cs-kpi-card .cs-kpi-value { font-size: 1.45rem; font-weight: 800; color: #ffffff; line-height: 1.2; }
+            .cs-kpi-card .cs-kpi-note { font-size: .8rem; color: #9090a0; margin-top: 6px; }
+            .cs-kpi-card.cs-kpi-success { background: rgba(0, 200, 83, 0.08); border-left-color: #00C853; }
+            .cs-kpi-card.cs-kpi-success .cs-kpi-value { color: #2ee672; }
+            .cs-kpi-badge { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: #00C853; color: #0f0f11; font-size: .7rem; font-weight: 800; letter-spacing: .02em; }
+            
+            .cs-table-wrapper { overflow-x: auto; margin: 18px 0 8px; border: 1px solid #262633; border-radius: 10px; }
+            table.cs-fin-table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: .9rem; background: #16161a; }
+            table.cs-fin-table thead th { background: #ff4d8d; color: #fff; font-weight: 700; text-align: left; padding: 11px 14px; }
+            table.cs-fin-table thead th.cs-num { text-align: right; }
+            table.cs-fin-table tbody td { padding: 11px 14px; border-bottom: 1px solid #262633; color: #e0e0e0; vertical-align: middle; }
+            table.cs-fin-table tbody td.cs-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+            table.cs-fin-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.03); }
+            table.cs-fin-table tbody tr.cs-row-highlight { background: rgba(255, 77, 141, 0.12); }
+            table.cs-fin-table tbody tr.cs-row-total td { background: rgba(0, 200, 83, 0.15); font-weight: 800; color: #2ee672; border-top: 2px solid #00C853; border-bottom: none; }
+            
+            .cs-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+            .cs-pill-good { background: rgba(0, 200, 83, 0.15); color: #2ee672; }
+            .cs-pill-warn { background: rgba(255, 159, 10, 0.15); color: #ffb020; }
+            .cs-pill-neutral { background: rgba(255, 255, 255, 0.08); color: #a8a8b8; }
+            
+            @media (max-width: 760px) { .cs-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+            @media (max-width: 520px) { .cs-kpi-grid { grid-template-columns: 1fr; } }
+        </style>
+
+        <a href="../../index.html#projects" class="cs-back-link">&larr; Volver a Proyectos</a>
+
+        <!-- Titular y Subtítulo -->
+        <div class="cs-title-block">
+            <span class="cs-category">Customer Analytics & CRO</span>
+            <h1>E-commerce de Cosmética: Crecer Convirtiendo, Reteniendo y Monetizando Mejor</h1>
+            <p class="cs-subtitle">
+                Diagnóstico integral sobre 2.07M de eventos para identificar fugas en el funnel de ventas, optimizar la recurrencia con segmentación RFM e impulsar un incremento bruto de +5.31% en la facturación.
+            </p>
+        </div>
+
+        <!-- Ficha técnica rápida -->
+        <div class="cs-meta-card">
+            <div class="cs-meta-info">
+                <strong>Stack tecnológico:</strong> Python (Pandas, NumPy, SciPy), HTML5/CSS3, JavaScript (Interactivo / SVG), Git
+            </div>
+            <div class="cs-meta-btns">
+                <a href="https://github.com/Mangel1210/ecommerce_analytics" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-github">
+                    Código en GitHub
+                </a>
+                <a href="infografia.html" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-pdf">
+                    📊 Infografía Dashboard
+                </a>
+            </div>
+        </div>
+
+        <!-- Key Insights + KPIs principales -->
+        <section class="cs-insights-box">
+            <h2>💡 Resultados Ejecutivos y Métricas Clave</h2>
+
+            <div class="cs-kpi-grid">
+                <div class="cs-kpi-card">
+                    <div class="cs-kpi-label">Facturación Analizada</div>
+                    <div class="cs-kpi-value">621,550.00 u.m.</div>
+                    <div class="cs-kpi-note">152 días · 11,040 compradores</div>
+                </div>
+                <div class="cs-kpi-card">
+                    <div class="cs-kpi-label">Abandono de Carrito</div>
+                    <div class="cs-kpi-value">87.10%</div>
+                    <div class="cs-kpi-note">84,581 sesiones sin compra</div>
+                </div>
+                <div class="cs-kpi-card cs-kpi-success">
+                    <div class="cs-kpi-label">Impacto Estimado (Plan 90d)</div>
+                    <div class="cs-kpi-value">+32,983.00 u.m.</div>
+                    <span class="cs-kpi-badge">✔ +5.31% Facturación Bruta</span>
+                </div>
+            </div>
+
+            <ul>
+                <li><strong>Recuperación de Carrito Abandonado:</strong> El 87.1% de las sesiones con carrito no compran, representando un valor neto aproximado de <strong>1.61M u.m.</strong> en carritos no concretados (2.6× la facturación realizada).</li>
+                <li><strong>Concentración de Ingresos (Pareto):</strong> El <strong>10% de los clientes genera el 42.4% de la facturación</strong>, mientras que el 78.8% de los compradores adquiere una sola vez y no regresa.</li>
+                <li><strong>Palanca del Ticket Promedio:</strong> La correlación entre gasto total y unidades compradas es de <strong>0.71</strong> (frente a 0.22 con el precio unitario), demostrando que la rentabilidad se expande añadiendo productos a la cesta.</li>
+            </ul>
+        </section>
+
+        <!-- ACTO 1 -->
+        <section class="cs-section">
+            <h2>1. Diagnóstico del Negocio y Estacionalidad</h2>
+            <p>
+                A lo largo de los 5 meses analizados (octubre 2019 – febrero 2020), la facturación se mantuvo plana con oscilaciones estacionales (febrero facturó solo +4.1% respecto a octubre). El pico de ventas ocurrió durante la semana de <strong>Black Friday</strong> (146.5k u.m. en noviembre), seguido de una caída del 30% en diciembre debido al adelanto de compras.
+            </p>
+            <p>
+                El ritmo de adquisición de clientes nuevos cayó gradualmente de 2,640 en noviembre a 1,854 en febrero, evidenciando que el crecimiento no puede depender únicamente de atraer tráfico frío.
+            </p>
+        </section>
+
+        <!-- ACTO 2 -->
+        <section class="cs-section">
+            <h2>2. Customer Journey: Fugas en el Funnel y Carrito</h2>
+            <p>
+                De 446,054 sesiones analizadas, solo el <strong>3.46% finaliza en compra</strong> (15,452 sesiones). El punto de fricción más crítico radica en la etapa del carrito:
+            </p>
+            <ul>
+                <li><strong>Tasa de conversión tras añadir al carrito:</strong> De 97,143 sesiones que añadieron productos al carrito, solo 12,562 convirtieron (12.9%).</li>
+                <li><strong>Descarte de productos:</strong> El 71.4% de las unidades agregadas son finalmente eliminadas antes del pago.</li>
+                <li><strong>Sensibilidad del indicador:</strong> Cada <strong>+0.1 pp</strong> de mejora en la conversión global representa aproximadamente <strong>+17,900 u.m.</strong> de ingreso adicional.</li>
+            </ul>
+        </section>
+
+        <!-- ACTO 3 -->
+        <section class="cs-section">
+            <h2>3. Patrones Temporales: Horas, Días y Campañas</h2>
+            <p>
+                El análisis horario (UTC) identificó dos ventanas principales de alta intención de compra: de <strong>08:00 a 13:00 h</strong> y de <strong>18:00 a 20:00 h</strong>. Concentrar la pauta publicitaria en estos bloques optimiza el retorno sobre la inversión (ROAS).
+            </p>
+            <p>
+                En cuanto a días de la semana, los fines de semana registran un <strong>17% menos ingresos</strong> que un día laborable promedio, abriendo espacio para campañas de activación específicas de sábado a domingo.
+            </p>
+        </section>
+
+        <!-- ACTO 4 -->
+        <section class="cs-section">
+            <h2>4. Concentración, Recurrencia y Fuga de Clientes</h2>
+            <p>
+                Al calcular la curva de Lorenz y el índice de Gini (0.54), la cartera de clientes muestra una fuerte concentración:
+            </p>
+            <ul>
+                <li><strong>Clientes de una sola compra:</strong> El 78.8% de los compradores no repite.</li>
+                <li><strong>Clientes recurrentes (21.2%):</strong> Generan el <strong>46.7% de los ingresos totales</strong>.</li>
+                <li><strong>Salud de la base:</strong> El 65.9% de los usuarios se encuentra en estado de riesgo o probable fuga (más de 40 días sin comprar), reteniendo el 54.7% del gasto histórico.</li>
+            </ul>
+        </section>
+
+        <!-- ACTO 5 -->
+        <section class="cs-section">
+            <h2>5. Segmentación RFM y Playbook por Arquetipo</h2>
+            <p>
+                Mediante el análisis de Recencia, Frecuencia y Valor Monetario (RFM), clasificamos la base en 8 arquetipos accionables para personalizar la comunicación:
+            </p>
+
+            <div class="cs-table-wrapper">
+                <table class="cs-fin-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Segmento RFM</th>
+                            <th scope="col">% Clientes</th>
+                            <th scope="col">% Ingresos</th>
+                            <th scope="col">Estrategia Clave</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="cs-row-highlight">
+                            <td><strong>👑 Champions / VIP</strong></td>
+                            <td>17.66%</td>
+                            <td>43.96%</td>
+                            <td>Club VIP, acceso anticipado y Cross-sell (+5% ticket).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>⚠️ En Riesgo (Alto Valor)</strong></td>
+                            <td>15.53%</td>
+                            <td>22.49%</td>
+                            <td>Win-back automático a los 45 días con incentivo exclusivo.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>🌱 Prometedores</strong></td>
+                            <td>3.70%</td>
+                            <td>5.73%</td>
+                            <td>Ventana de 15 días para la 2.ª compra con cupón complementario.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>🛍️ Clientes Leales</strong></td>
+                            <td>17.70%</td>
+                            <td>7.99%</td>
+                            <td>Packs de rutina completa y umbral de envío gratis.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Otros Segmentos (Hibernando, etc.)</strong></td>
+                            <td>45.41%</td>
+                            <td>19.83%</td>
+                            <td>Reactivación de bajo coste y limpieza de base.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ACTO 6 -->
+        <section class="cs-section">
+            <h2>6. Plan de Acción a 90 Días e Impacto Económico</h2>
+            <p>
+                Activando tres palancas estratégicas sobre segmentos de alto valor, estimamos un retorno incremental de <strong>+32,983 u.m. (+5.31%)</strong> sobre la facturación del periodo:
+            </p>
+
+            <div class="cs-table-wrapper">
+                <table class="cs-fin-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Palanca Estratégica</th>
+                            <th scope="col">Audiencia Objetivo</th>
+                            <th scope="col" class="cs-num">Hipótesis</th>
+                            <th scope="col" class="cs-num">Impacto Estimado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Win-Back en Riesgo</strong></td>
+                            <td>1,714 clientes alto valor</td>
+                            <td class="cs-num">Reactivar al 10% con pedido medio</td>
+                            <td class="cs-num"><span class="cs-pill cs-pill-good">+13,978.00 u.m.</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Estímulo 2.ª Compra</strong></td>
+                            <td>408 prometedores</td>
+                            <td class="cs-num">15% repite en primeros 15-21 días</td>
+                            <td class="cs-num"><span class="cs-pill cs-pill-good">+5,343.00 u.m.</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Upsell / Cross-sell VIP</strong></td>
+                            <td>1,950 Champions</td>
+                            <td class="cs-num">+5% en el ticket promedio</td>
+                            <td class="cs-num"><span class="cs-pill cs-pill-good">+13,663.00 u.m.</span></td>
+                        </tr>
+                        <tr class="cs-row-total">
+                            <td>TOTAL INCREMENTAL ESTIMADO</td>
+                            <td>—</td>
+                            <td class="cs-num">—</td>
+                            <td class="cs-num">+32,983.00 u.m. (+5.31%)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Hoja de Ruta Ejecutiva</h3>
+            <ul>
+                <li><strong>Días 0–30 (Quick Wins):</strong> Secuencia automatizada de carrito abandonado (1h, 24h, 72h) y ajuste de pujas en horarios pico.</li>
+                <li><strong>Días 31–60 (Fidelización):</strong> Onboarding post-compra a 21 días y lanzamiento del Club VIP para Champions.</li>
+                <li><strong>Días 61–90 (Escalamiento):</strong> Motor de recomendación item-item en ficha/carrito y pruebas A/B continuas.</li>
+            </ul>
+        </section>
+
+        <!-- CTA final -->
+        <section class="cs-cta-box" style="background: rgba(255, 77, 141, 0.08); border: 1px solid #ff4d8d; border-radius: 12px; padding: 24px; text-align: center; margin: 30px 0;">
+            <h3 style="color: #ffffff; margin-bottom: 8px;">¿Quieres explorar la infografía interactiva completa?</h3>
+            <p style="color: #b0b0c0; margin-bottom: 18px;">Visualiza los gráficos dinámicos de ventas, matrices de eventos y distribuciones horarias.</p>
+            <div class="cs-cta-btns" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <a href="infografía.html" target="_blank" class="cs-btn cs-btn-pdf" style="background: #ff4d8d; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 700;">Ver Infografía Dashboard</a>
+                <a href="../../index.html#contact" class="cs-btn cs-btn-github" style="border: 1px solid #ff4d8d; color: #ff4d8d; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600;">Contacto Directo</a>
+            </div>
+        </section>
+
+        <a href="../../index.html#projects" class="cs-back-link">&larr; Volver a Proyectos</a>
+    </main>
+
+    <footer class="cs-footer">
+        <p>&copy; 2026 Miguel Ángel López Bernal. Desarrollado para portafolio profesional.</p>
+    </footer>
+
+</body>
+</html>
